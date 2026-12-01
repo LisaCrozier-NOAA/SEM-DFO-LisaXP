@@ -1,0 +1,4 @@
+Model_ID,Chisq_df,AIC,CFI,SRMR,Growth_R2,CPUE_R2,SAR_R2
+M1: Mammal Predators + Decomposed NCC,414.5 / 148,970.1,0.601,0.157,0.9,0.67,0.65
+M2: AK Fish/Shark Predators + Decomposed NCC,259.5 / 100,836,0.666,0.181,0.9,0.82,0.6
+M3: North American Pink Salmon + Decomposed NCC,247.1 / 86,823.7,0.616,0.17,0.89,0.65,0.55

@@ -126,7 +126,20 @@ cat(
   sep = ""
 )
 ```
+```{r}
+# #| label: fig-latent_dags0
+# #| fig-cap: "Latent DAGs comparing subarctic hypotheses (M1: Marine Mammals, M2: AK Fish/Sharks, M3: North American Pink Salmon) while controlling for NCC prey-driven growth and predator-driven CPUE."
+# #| fig-align: center
+# #| fig-pos: "H"
+# #| out-width: "100%"
+# #| echo: FALSE
+# 
+# # Automatically finds and includes all generated Table S1 PNG pages in numerical order
+# latent_dags <- sort(list.files("Outputs/plots/latent_dags/", pattern = "^M.*\\.png$", full.names = TRUE))
+# # s1_files <- sort(list.files("Outputs/plots/latent_dags/", pattern = "^obj0_table_S1_page_.*\\.png$", full.names = TRUE))
+# knitr::include_graphics(latent_dags)
 
+```
 
 
 

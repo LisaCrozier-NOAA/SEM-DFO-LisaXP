@@ -61,7 +61,7 @@ Lisa_sem_graph_v4_noCI.fxn <- function(
     display           = TRUE,
     width             = 18,
     height            = 12,
-    dpi               = 300
+    dpi               = 600
 ) {
   # 1. Build base graph using do.call so numeric dimensions evaluate cleanly------------
   g <- do.call(
