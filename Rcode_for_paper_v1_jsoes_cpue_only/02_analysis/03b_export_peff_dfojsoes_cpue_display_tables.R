@@ -10,8 +10,8 @@ data_out_dir   <- file.path(proj_dir, "Outputs", "data")
 crosswalk_path <- file.path(proj_dir, "metadata", "master_name_crosswalk.csv")
 
 # 1. Load saved sweep summaries (no model re-running needed)
-res_24 <- read_csv(file.path(data_out_dir, "obj3_data_peff_sweep_all_models_24yr.csv"), show_col_types = FALSE)
-res_19 <- read_csv(file.path(data_out_dir, "obj3_data_peff_sweep_all_models_19yr.csv"), show_col_types = FALSE)
+res_24 <- read_csv(file.path(data_out_dir, "obj3_data_peff_sweep_all_models_24yr_dfojsoes_cpue_dfa.csv"), show_col_types = FALSE)
+res_19 <- read_csv(file.path(data_out_dir, "obj3_data_peff_sweep_all_models_19yr_dfojsoes_cpue_dfa.csv"), show_col_types = FALSE)
 
 # 2. Load predator name crosswalk
 lookup_dict <- character(0)

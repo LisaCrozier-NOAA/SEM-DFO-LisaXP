@@ -299,7 +299,7 @@ run_peff_pipeline_for_years <- function(years_included = "24yr") {
   write_csv(peff_ts_df, file.path(data_out_dir, paste0("obj3_data_peff_timeseries_", years_included, ".csv")))
   
   sweep_summary_df <- bind_rows(summary_records)
-  write_csv(sweep_summary_df, file.path(data_out_dir, paste0("obj3_data_peff_sweep_all_models_", years_included, ".csv")))
+  write_csv(sweep_summary_df, file.path(data_out_dir, paste0("obj3_data_peff_sweep_all_models_", years_included, "_dfojsoes_cpue_dfa.csv")))
   
   cat(sprintf("[%s] Successfully generated lookup, sweep results, and Peff time series!\n", years_included))
   return(sweep_summary_df)
@@ -441,8 +441,8 @@ tab_style(
 print(table_obj3_gt)
 
 # Output PDF and PNG with compact viewport dimensions
-gtsave(table_obj3_gt, file.path(tbl_out_dir, "obj3_table1_peff_model_comparisons_dfojsoescpue_dfa.pdf"))
-gtsave(table_obj3_gt, file.path(tbl_out_dir, "obj3_table1_peff_model_comparisons_dfojsoescpue_dfa.png"), vwidth = 680, vheight = 920)
+gtsave(table_obj3_gt, file.path(tbl_out_dir, "obj3_table1_peff_model_comparisons_dfojsoes_cpue_dfa.pdf"))
+gtsave(table_obj3_gt, file.path(tbl_out_dir, "obj3_table1_peff_model_comparisons_dfojsoes_cpue_dfa.png"), vwidth = 680, vheight = 920)
 
 cat("\nTightened Table 3 successfully exported to Outputs/tables/!\n")
 
@@ -503,5 +503,5 @@ export_peff_display_csv <- function(sweep_df, out_csv_path) {
     write_csv(out_csv_path)
 }
 
-export_peff_display_csv(res_24, file.path(data_out_dir, "obj3_table_display_24yr_dfojsoescpue_dfa.csv"))
-export_peff_display_csv(res_19, file.path(data_out_dir, "obj3_table_display_19yrdfojsoescpue_dfa.csv"))
+export_peff_display_csv(res_24, file.path(data_out_dir, "obj3_table_display_24yr_dfojsoes_cpue_dfa.csv"))
+export_peff_display_csv(res_19, file.path(data_out_dir, "obj3_table_display_19yrdfojsoes_cpue_dfa.csv"))
