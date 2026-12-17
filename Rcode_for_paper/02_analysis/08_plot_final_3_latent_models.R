@@ -13,9 +13,11 @@ proj_dir      <- file.path(getwd(), "Rcode_for_paper")
 master_out    <- file.path(proj_dir, "Outputs")
 data_out_dir  <- file.path(master_out, "data")
 table_out_dir <- file.path(master_out, "tables")
-plot_out_dir  <- file.path(master_out, "plots")
+plot_out_dir  <- file.path(master_out, "plots/latent_dags")
 
-source("functions/Lisa_sem_graph_v4_noCI.fxn.r")
+source("functions/Lisa_sem_graph_v5_portrait_fxn.R")
+source("functions/sem_output_summary_fxn.r")
+
 
 data_in_path    <- file.path(data_out_dir, "sem_master_peff_zscored_nccpred_latent.csv")
 sem_data_merged <- read.csv(data_in_path, stringsAsFactors = FALSE)
@@ -116,7 +118,7 @@ layout_M1 <- build_master_layout_13(
   preyNCC_ind = preyNCC_indicators, predNCC_ind = predNCC_indicators, predAK_ind = mammal_indicators
 )
 
-gg_M1 <- Lisa_sem_graph_v4_noCI.fxn(
+gg_M1 <- Lisa_sem_graph_v5_portrait_fxn(
   fit               = fit_M1,
   layout            = layout_M1,
   node_labels       = c(labels_master, "predAK" = "Mammal\nPredators"),
@@ -149,7 +151,7 @@ layout_M2 <- build_master_layout_13(
   preyNCC_ind = preyNCC_indicators, predNCC_ind = predNCC_indicators, predAK_ind = fish_indicators
 )
 
-gg_M2 <- Lisa_sem_graph_v4_noCI.fxn(
+gg_M2 <- Lisa_sem_graph_v5_portrait_fxn(
   fit               = fit_M2,
   layout            = layout_M2,
   node_labels       = c(labels_master, "predAK" = "AK Fish\nPredators"),
@@ -186,7 +188,7 @@ layout_M3 <- build_master_layout_13(
   preyNCC_ind  = preyNCC_indicators, predNCC_ind = predNCC_indicators
 )
 
-gg_M3 <- Lisa_sem_graph_v4_noCI.fxn(
+gg_M3 <- Lisa_sem_graph_v5_portrait_fxn(
   fit               = fit_M3,
   layout            = layout_M3,
    node_labels       = labels_master,
@@ -225,3 +227,5 @@ write_csv(
   latent_fit_summary,
   file.path(data_out_dir, "obj4_latent_models_fit_and_r2_summary.csv")
 )
+
+

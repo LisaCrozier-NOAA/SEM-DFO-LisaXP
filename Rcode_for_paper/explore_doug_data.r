@@ -2,7 +2,9 @@
 library(lubridate)
 library(tidyverse)
 
-"C:\Users\Lisa.Crozier C drive from work\Marine survival\Doug results\analyzeAKindices\guilds.csv"
+conflict_path<-"C:/Users/Lisa.Crozier/Documents/Marine survival/SEM-DFO-LisaXP/Doug_code/verifySources_24nov26.xlsx"
+
+"C:/Users/Lisa.Crozier C drive from work/Marine survival/Doug results/analyzeAKindices/guilds.csv"
 path_pc<-"C:/Users/Lisa.Crozier C drive from work/Marine survival/Doug results/analyzeAKindices"
 path_doug<-c("C:/Users/Lisa.Crozier/Documents/Marine survival/Doug results/analyzeAKindices",
             "C:/Users/Lisa.Crozier C drive from work/Marine survival/Doug results/analyzeAKindices")[2]
@@ -287,10 +289,10 @@ matplot(dat$year,dat[,c("X08")])
 
 
 #DAG1A and B:
-"C:\Users\Lisa.Crozier\Documents\Marine survival\Doug results\2026_10_23_SEM\shiftLisa_1_Lisa_22oct26\DAG1A_long\SEMresultsByClus.csv"
-"C:\Users\Lisa.Crozier\Documents\Marine survival\Doug results\2026_10_23_SEM\shiftLisa_1_Lisa_22oct26\DAG1B_long\SEMresultsByClus.csv"
-"C:\Users\Lisa.Crozier\Documents\Marine survival\Doug results\2026_10_23_SEM\shiftLisa_1_Lisa_22oct26\DAG1A_short\SEMresultsByClus.csv"
-"C:\Users\Lisa.Crozier\Documents\Marine survival\Doug results\2026_10_23_SEM\shiftLisa_1_Lisa_22oct26\DAG1B_short\SEMresultsByClus.csv"
+"C:/Users/Lisa.Crozier/Documents/Marine survival/Doug results/2026_10_23_SEM/shiftLisa_1_Lisa_22oct26/DAG1A_long/SEMresultsByClus.csv"
+"C:/Users/Lisa.Crozier/Documents/Marine survival/Doug results/2026_10_23_SEM/shiftLisa_1_Lisa_22oct26/DAG1B_long/SEMresultsByClus.csv"
+"C:/Users/Lisa.Crozier/Documents/Marine survival/Doug results/2026_10_23_SEM/shiftLisa_1_Lisa_22oct26/DAG1A_short/SEMresultsByClus.csv"
+"C:/Users/Lisa.Crozier/Documents/Marine survival/Doug results/2026_10_23_SEM/shiftLisa_1_Lisa_22oct26/DAG1B_short/SEMresultsByClus.csv"
 
 #colnames and example entries
 # PreyNCCindNames	PredNCCindNames	GrowthIndNames	AbundanceIndNames	PreyAKindNames	PredAKindNames
@@ -300,7 +302,7 @@ matplot(dat$year,dat[,c("X08")])
 # 04.CompFishNCC_smoothed	09.PredFishNCC_b_DFA1	06.Cond1NCC_DFA1	07.Cond2NCC_smoothed	12.ZooPreyAK_0_smoothed	15.PredFishAK_0_smoothed
 
 #require crosswalk:
-"C:\Users\Lisa.Crozier\Documents\Marine survival\SEM-DFO-LisaXP\Rcode_for_paper\metadata\crosswalk_names.csv"
+"C:/Users/Lisa.Crozier/Documents/Marine survival/SEM-DFO-LisaXP/Rcode_for_paper/metadata/crosswalk_names.csv"
 
 #colnames and example entries
 # DFAname	type	dfa_cols	indicator1	node	LisaName	rankedIndicators
@@ -312,15 +314,15 @@ matplot(dat$year,dat[,c("X08")])
 
 
 #DAGs can be found in here:
-"C:\Users\Lisa.Crozier\Documents\Marine survival\SEM-DFO-LisaXP\Rcode_for_paper\03_figs_tables\Fig_DAG_Tab_Hypo.r"
-"C:\Users\Lisa.Crozier\Documents\Marine survival\SEM-DFO-LisaXP\Rcode_for_paper\figures\Figure_Conceptual_DAGs_Combined.png"
+"C:/Users/Lisa.Crozier/Documents/Marine survival/SEM-DFO-LisaXP/Rcode_for_paper/03_figs_tables/Fig_DAG_Tab_Hypo.r"
+"C:/Users/Lisa.Crozier/Documents/Marine survival/SEM-DFO-LisaXP/Rcode_for_paper/figures/Figure_Conceptual_DAGs_Combined.png"
 
 
 #The winners from DAG1D are here, for both NCC/AK and 19yr/24yr permutations:
-"C:\Users\Lisa.Crozier\Documents\Marine survival\SEM-DFO-LisaXP\Rcode_for_paper\Routput_for_paper\data\Goal3_Competition_Sweep_AK_24yr.csv"
+"C:/Users/Lisa.Crozier/Documents/Marine survival/SEM-DFO-LisaXP/Rcode_for_paper/Routput_for_paper/data/Goal3_Competition_Sweep_AK_24yr.csv"
 
 #and my ultimate model here:
-"C:\Users\Lisa.Crozier\Documents\Marine survival\SEM-DFO-LisaXP\Rcode_for_paper\Routput_for_paper\data\Goal4_OceanPred_plus_EMBssl_24yr.csv"
+"C:/Users/Lisa.Crozier/Documents/Marine survival/SEM-DFO-LisaXP/Rcode_for_paper/Routput_for_paper/data/Goal4_OceanPred_plus_EMBssl_24yr.csv"
 
 
 # Run in R and share output:
@@ -334,4 +336,3 @@ g4 <- read.csv("C:/Users/Lisa.Crozier/Documents/Marine survival/SEM-DFO-LisaXP/R
 names(g3); names(g4)
 head(g3, 2); head(g4, 2)  
 
-          

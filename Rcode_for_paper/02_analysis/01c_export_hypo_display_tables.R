@@ -19,21 +19,28 @@ path_summary <- read_csv(
 
 model_names <- c("DAG1A_long", "DAG1A_short", "DAG1B_long", "DAG1B_short")
 
+# In 02_analysis/01c_export_hypo_display_tables.R (Part A)
 t2_wide <- path_summary %>%
   mutate(
-    # Format multi-line LaTeX cell with green/red highlighting
+    # Mandatory 4-line stack: Verdict / % Sig / % + / (N=...)
     Cell_LaTeX = case_when(
       Verdict == "Supported" ~ paste0(
         "\\textcolor[HTML]{1B5E20}{\\textbf{Supported}} \\newline ",
-        Pct_Sig, "\\% Sig | ", Pct_Positive, "\\% + \\newline (N=", N_Models, ")"
+        Pct_Sig, "\\% Sig \\newline ",
+        Pct_Positive, "\\% + \\newline ",
+        "(N=", N_Models, ")"
       ),
       Verdict == "Flipped Sign" ~ paste0(
         "\\textcolor[HTML]{B71C1C}{\\textbf{Flipped Sign}} \\newline ",
-        Pct_Sig, "\\% Sig | ", Pct_Positive, "\\% + \\newline (N=", N_Models, ")"
+        Pct_Sig, "\\% Sig \\newline ",
+        Pct_Positive, "\\% + \\newline ",
+        "(N=", N_Models, ")"
       ),
       TRUE ~ paste0(
         "\\textbf{NS} \\newline ",
-        Pct_Sig, "\\% Sig | ", Pct_Positive, "\\% + \\newline (N=", N_Models, ")"
+        Pct_Sig, "\\% Sig \\newline ",
+        Pct_Positive, "\\% + \\newline ",
+        "(N=", N_Models, ")"
       )
     ),
     path_label = gsub("->", "$\\\\rightarrow$", path_label)

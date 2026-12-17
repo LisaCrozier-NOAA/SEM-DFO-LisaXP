@@ -1,0 +1,7 @@
+ocean_predator,mod_mechanism,alt_prey,single_aic,single_r2,dual_aic,delta_aic_dual_v_sng,dual_r2,dual_b_ocean,dual_p_ocean,triple_aic,delta_aic_trp_v_dual,triple_r2,triple_b_ocean,triple_p_ocean,triple_b_harv,triple_p_harv,triple_b_bird,triple_p_bird,triple_b_pinn,triple_p_pinn
+sablefishAK_biomass3plus,Joint Temp + AltPrey (2),pollockGOA_age1and2 + sitkaHerring_EGoA,131.28,0.48,125.81,-5.47,0.64,-0.46,0.011,114.06,-11.75,0.83,-0.54,0,0.01,0.919,-0.39,0,-0.29,0.018
+ssl_seak_pup_pred,AltPrey Buffered (2),sitkaHerring_EGoA + egoa_krill,131.28,0.48,119.23,-12.05,0.8,-0.51,0,118.48,-0.75,0.84,-0.43,0.003,0.19,0.12,-0.22,0.026,-0.2,0.109
+sleeperSharkBSAI,Joint Temp + AltPrey (1),capelin_WGoA,131.28,0.48,127.98,-3.3,0.61,-0.55,0.049,121.06,-6.92,0.78,-0.52,0.02,0.09,0.553,-0.32,0.006,-0.35,0.012
+Killer_whales_NR_BC,Temp Overlap Only,None,131.28,0.48,126.93,-4.36,0.72,-0.6,0.023,123.39,-3.54,0.8,-0.63,0.098,0.08,0.604,-0.35,0.005,-0.13,0.509
+harbour_seal_DFO_WCVI,AltPrey Buffered (1),anchovy_GAM,131.28,0.48,125.18,-6.1,0.73,-0.44,0.007,124.08,-1.11,0.79,-0.26,0.16,0.22,0.142,-0.19,0.122,-0.34,0.012
+Steller_s_l_WS,Joint Temp + AltPrey (1),eulachon_during_chinook,131.28,0.48,127.77,-3.51,0.7,-0.48,0.042,125.36,-2.41,0.76,-0.22,0.428,0.16,0.284,-0.28,0.022,-0.33,0.058

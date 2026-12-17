@@ -1,4 +1,115 @@
 
+#Previous Table S1 -- work!--------------
+```{r}
+#| label: tbl-supp-table-s1
+#| tbl-cap: "Supplementary Table S1. Full list of indicators analyzed with sources."
+#| results: asis
+
+library(tidyverse)
+library(knitr)
+
+options(knitr.kable.NA = "")
+
+s1_df    <- read_csv("Outputs/data/obj0_table_S1_display.csv", show_col_types = FALSE)
+row_seps <- readRDS("Outputs/data/obj0_table_S1_linesep.rds")
+
+tbl_latex <- s1_df %>%
+  kable(
+    format = "latex",
+    booktabs = TRUE,
+    longtable = TRUE,
+    escape = FALSE,
+    linesep = row_seps,
+    col.names = c(
+      "Subregion", "Index", "Guild Name", "Indicator", "Source", "Reference", "Notes"
+    ),
+    align = c("l", "c", "l", "l", "l", "l", "l")
+  )
+
+# Clean up trailing '& & & & & &' on the \multicolumn SEM_Node header rows
+tbl_latex <- gsub(
+  r"((\\multicolumn\{7\}\{l\}\{\\textbf\{.*?\}\})(\s*&)*\s*\\\\)",
+  "\\1 \\\\\\\\",
+  tbl_latex
+)
+
+# 7 generous ragged-right columns summing to ~6.25in (eliminates column overlap)
+tbl_latex <- sub(
+  r"({lclllll})",
+  r"({>{\raggedright\arraybackslash}p{0.52in} c >{\raggedright\arraybackslash}p{0.92in} >{\raggedright\arraybackslash}p{1.05in} >{\raggedright\arraybackslash}p{0.62in} >{\raggedright\arraybackslash}p{0.90in} >{\raggedright\arraybackslash}p{1.65in}})",
+  tbl_latex,
+  fixed = TRUE
+)
+
+cat(
+  r"(\begingroup
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.1}
+)",
+tbl_latex,
+r"(
+\endgroup
+)",
+sep = ""
+)
+```
+
+
+
+#This works!
+\newpage
+
+## Table: Model Diagnostics
+
+```{r}
+#| label: tbl-obj4-latent-fit-summary
+#| tbl-cap: "Goodness-of-fit diagnostics, AIC, and explained variance ($R^2$) across the three decomposed multi-basin latent SEM architectures (M1–M3). Note: Raw AIC values are not directly comparable across models due to differing subarctic indicator sets."
+#| tbl-pos: "H"
+
+library(tidyverse)
+library(knitr)
+
+fit_table_path <- "Outputs/data/obj4_latent_models_fit_and_r2_summary.csv"
+
+if (file.exists(fit_table_path)) {
+  read_csv(fit_table_path, show_col_types = FALSE) %>%
+    kable(
+      booktabs = TRUE,
+      col.names = c("Model Architecture", "$\\chi^2 / \\text{df}$", "AIC", "CFI", "SRMR",
+                    "Growth $R^2$", "CPUE $R^2$", "SAR $R^2$"),
+      digits = c(0, 0, 1, 3, 3, 2, 2, 2),
+      align = c("l", "r", rep("r", 6)),
+      escape = FALSE
+    )
+}
+```
+
+
+
+## Figures: Latent DAGS
+
+```{r}
+#| label: fig-latent-dags
+#| fig-cap: "Latent structural equation models comparing subarctic hypotheses while controlling for Northern California Current (NCC) prey-driven growth and predator-driven CPUE."
+#| fig-subcap:
+  #|   - "Model M1: Marine mammal predators ($P_{\\text{eff}}$)."
+  #|   - "Model M2: Subarctic fish and shark predators ($P_{\\text{eff}}$)."
+#|   - "Model M3: North American pink salmon abundance."
+#| layout-ncol: 1
+#| fig-align: center
+#| fig-pos: "H"
+#| out-width: "100%"
+#| dpi: 600
+
+knitr::include_graphics(c(
+  "Outputs/plots/latent_dags/M1_mammals_preyNCC7_predNCC.png",
+  "Outputs/plots/latent_dags/M2_fish_preyNCC7_predNCC.png",
+  "Outputs/plots/latent_dags/M3_pinkNA_preyNCC7_predNCC.png"
+))
+```
+
+
 
 ```{r}
 #| label: tbl-obj3-peff

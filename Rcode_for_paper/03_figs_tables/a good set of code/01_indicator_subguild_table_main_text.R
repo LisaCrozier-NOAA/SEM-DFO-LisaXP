@@ -1,5 +1,5 @@
 # ==============================================================================
-# Script: 02_analysis/01_indicator_subguild_table.R
+# Script: 03_figs_tables/01_indicator_subguild_table_main_text.R
 # Purpose: Presentation Table Summarizing Indicator Filtering & Subguild Codes
 # Output: Rcode_for_paper/Routput_for_paper/tables/
 # ==============================================================================

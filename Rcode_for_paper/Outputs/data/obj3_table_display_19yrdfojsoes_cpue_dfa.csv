@@ -1,0 +1,20 @@
+Predator_Clean,Base_Display,Base_AIC_Display,mod_variant,mod_prey_clean,Mod_Display,Mod_AIC_Display,Delta_Display
+sablefishAK biomass3pl..,-0.36 (0.00),-21.92,Joint Temp+Prey (2),sitkaHerring EGoA + capelin WGoA,\textcolor[HTML]{1B5E20}{\textbf{-0.54 (0.00)}},-30.73,\textcolor[HTML]{1B5E20}{\textbf{-8.82}}
+salmonSharkBSAI adultyr,\textcolor[HTML]{1B5E20}{\textbf{-0.51 (0.00)}},-28.48,Base (Nominal),None,-0.51 (0.00),-28.48,0.00
+sleeperSharkBSAI smoltyr,-1.00 (0.00),-27.26,AltPrey Only (1),pollockGOA age1and2,\textcolor[HTML]{1B5E20}{\textbf{-0.99 (0.00)}},-28.24,\textcolor[HTML]{1B5E20}{\textbf{-0.97}}
+sleeperSharkBSAI adultyr,\textcolor[HTML]{1B5E20}{\textbf{-0.65 (0.00)}},-22.76,Base (Nominal),None,-0.65 (0.00),-22.76,0.00
+halibutAge8plus adultyr,\textcolor[HTML]{B71C1C}{\textbf{0.56 (0.00)}},-22.71,Base (Nominal),None,0.56 (0.00),-22.71,0.00
+salmonSharkBSAI smoltyr,-0.32 (0.01),-19.63,Joint Temp+Prey (1),pinkSalmonNorthAmerica,\textcolor[HTML]{1B5E20}{\textbf{-0.34 (0.00)}},-22.47,\textcolor[HTML]{1B5E20}{\textbf{-2.84}}
+Steller s l WS adultyr,\textcolor[HTML]{B71C1C}{\textbf{1.06 (0.00)}},-22.30,Base (Nominal),None,1.06 (0.00),-22.30,0.00
+AllSeaLionsEMB adultyr,\textcolor[HTML]{B71C1C}{\textbf{0.40 (0.01)}},-20.53,Joint Temp+Prey (1),eulachon during chinook,0.37 (0.00),-21.60,\textcolor[HTML]{1B5E20}{\textbf{-1.07}}
+pollockGOA SSB smoltyr,\textcolor[HTML]{B71C1C}{\textbf{0.92 (0.03)}},-18.89,AltPrey Only (2),capelin WGoA + egoa krill,\textcolor[HTML]{1B5E20}{\textbf{-0.65 (0.00)}},-21.35,\textcolor[HTML]{1B5E20}{\textbf{-2.46}}
+salmonSharkGoA adultyr,\textcolor[HTML]{B71C1C}{\textbf{0.30 (0.03)}},-18.66,AltPrey Only (1),sitkaHerring EGoA,0.32 (0.02),-19.49,\textcolor[HTML]{1B5E20}{\textbf{-0.83}}
+ssl seak pup pred smol..,\textcolor[HTML]{B71C1C}{\textbf{0.90 (0.00)}},-26.96,AltPrey Only (2),pollockGOA age1and2 + egoa krill,\textcolor[HTML]{1B5E20}{\textbf{-0.30 (0.05)}},-18.14,8.81
+Northern f s WS adultyr,\textcolor[HTML]{B71C1C}{\textbf{0.23 (0.12)}},-16.76,AltPrey Only (1),eulachon during chinook,0.27 (0.05),-18.11,\textcolor[HTML]{1B5E20}{\textbf{-1.35}}
+spinyDogfishBSAI smoltyr,\textcolor[HTML]{B71C1C}{\textbf{0.49 (0.00)}},-27.88,Joint Temp+Prey (2),pollockGOA age1and2 + egoa krill,-0.29 (0.07),-17.46,10.41
+harbour seal DFO WCVI ..,-0.54 (0.25),-15.85,AltPrey Only (2),DFA abundSardine + eulachon during chinook,-0.63 (0.08),-17.28,\textcolor[HTML]{1B5E20}{\textbf{-1.43}}
+Killer whales NR BC ad..,-0.53 (0.19),-16.18,Base (Nominal),None,-0.53 (0.19),-16.18,0.00
+salmonSharkGoA smoltyr,\textcolor[HTML]{B71C1C}{\textbf{0.19 (0.20)}},-16.15,Base (Nominal),None,0.19 (0.20),-16.15,0.00
+harbour seal DFO Coast..,\textcolor[HTML]{B71C1C}{\textbf{0.68 (0.11)}},-16.99,Joint Temp+Prey (1),marketsquid GAM,-0.40 (0.21),-16.06,0.92
+ssl est wholerange adu..,-0.29 (0.62),-14.80,Base (Nominal),None,-0.29 (0.62),-14.80,0.00
+Harbour s WS adultyr,-0.03 (0.93),-14.56,Temp Only,None,-0.05 (0.81),-14.61,\textcolor[HTML]{1B5E20}{\textbf{-0.05}}

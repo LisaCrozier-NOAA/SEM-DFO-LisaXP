@@ -1,0 +1,14 @@
+Predator_Clean,Base_Display,Base_AIC_Display,mod_variant,mod_prey_clean,Mod_Display,Mod_AIC_Display,Delta_Display
+sablefishAK biomass3pl..,0.03 (0.86),-12.63,Joint Temp+Prey (2),pollockGOA age1and2 + sitkaHerring EGoA,\textcolor[HTML]{1B5E20}{\textbf{-0.53 (0.00)}},-24.05,\textcolor[HTML]{1B5E20}{\textbf{-11.42}}
+halibutAge8plus adultyr,\textcolor[HTML]{B71C1C}{\textbf{0.63 (0.02)}},-17.56,AltPrey Only (1),sitkaHerring EGoA,0.71 (0.00),-21.21,\textcolor[HTML]{1B5E20}{\textbf{-3.64}}
+ssl seak pup pred smol..,-0.30 (0.22),-14.03,Joint Temp+Prey (2),sitkaHerring EGoA + capelin WGoA,\textcolor[HTML]{1B5E20}{\textbf{-0.51 (0.00)}},-20.94,\textcolor[HTML]{1B5E20}{\textbf{-6.91}}
+sleeperSharkBSAI smoltyr,-0.45 (0.17),-14.44,Joint Temp+Prey (1),capelin WGoA,\textcolor[HTML]{1B5E20}{\textbf{-0.68 (0.00)}},-19.65,\textcolor[HTML]{1B5E20}{\textbf{-5.20}}
+Northern f s WS adultyr,\textcolor[HTML]{B71C1C}{\textbf{0.35 (0.00)}},-19.58,Base (Nominal),None,0.35 (0.00),-19.58,0.00
+harbour seal DFO WCVI ..,\textcolor[HTML]{1B5E20}{\textbf{-0.77 (0.02)}},-17.74,Base (Nominal),None,-0.77 (0.02),-17.74,0.00
+Harbour s WS adultyr,\textcolor[HTML]{1B5E20}{\textbf{-0.39 (0.02)}},-17.46,Base (Nominal),None,-0.39 (0.02),-17.46,0.00
+harbour seal DFO Coast..,0.02 (0.97),-12.60,Joint Temp+Prey (2),marketsquid GAM + herring NCC,-0.34 (0.13),-14.83,\textcolor[HTML]{1B5E20}{\textbf{-2.23}}
+Killer whales NR BC ad..,-0.54 (0.15),-14.61,Temp Only,None,-0.52 (0.13),-14.77,\textcolor[HTML]{1B5E20}{\textbf{-0.16}}
+pollockGOA SSB smoltyr,0.23 (0.46),-13.13,Joint Temp+Prey (2),sitkaHerring EGoA + capelin WGoA,-0.28 (0.17),-14.40,\textcolor[HTML]{1B5E20}{\textbf{-1.27}}
+AllSeaLionsEMB adultyr,0.20 (0.33),-13.54,Base (Nominal),None,0.20 (0.33),-13.54,0.00
+Steller s l WS adultyr,0.11 (0.82),-12.65,AltPrey Only (1),eulachon during chinook,-0.04 (0.89),-12.61,0.03
+salmonSharkGoA smoltyr,0.16 (0.35),-13.46,Joint Temp+Prey (1),pollockGOA age1and2,-0.02 (0.90),-12.61,0.85

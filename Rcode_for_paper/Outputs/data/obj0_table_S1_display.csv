@@ -1,0 +1,134 @@
+Row_ID,SEMnode,subregion,Lisa_22oct26,indicator,Source_Disp,Scale_Disp,Type_Disp,Ref_Disp
+1,PreyNCC,WA/OR,01.ZooPreyNCC_JSOES (DFA),Cassins_auklet,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+2,PreyNCC,WA/OR,01.ZooPreyNCC_JSOES (DFA),sumPreyOfPrey_planktonJun_2026,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+3,PreyNCC,WA/OR,01.ZooPreyNCC_JSOES (DFA),sumPrey_planktonJun_2026,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+4,PreyNCC,WA/OR,01.ZooPreyNCC_JSOES,Cassin_s_aukl_WS_2026,WPbirds,Transect Line,Direct Survey,-
+5,PreyNCC,WA/OR,01.ZooPreyNCC_NHL (DFA),Epac_adult_density,NHL,Transect Line,Direct Survey,-
+6,PreyNCC,WA/OR,01.ZooPreyNCC_NHL (DFA),Tspin_adult_density,NHL,Transect Line,Direct Survey,-
+7,PreyNCC,WA/OR,01.ZooPreyNCC_NHL (DFA),copeLogBiomassNorth_2026,NHL,Transect Line,Empirical Index,-
+8,PreyNCC,WA/OR,01.ZooPreyNCC_NHL (DFA),copeLogBiomassSouth_2026,NHL,Transect Line,Empirical Index,-
+9,PreyNCC,WA/OR,01.ZooPreyNCC_NHL,NHLlogSum_win_05_2026,NHL,Transect Line,Empirical Index,-
+10,PreyNCC,WA/OR,01.ZooPreyNCC_NHL,NHLlogSum_win_15_2026,NHL,Transect Line,Empirical Index,-
+11,PreyNCC,WA/OR,01.ZooPreyNCC_NHL,NHLlogSum_win_25_2026,NHL,Transect Line,Empirical Index,-
+12,PreyNCC,WA/OR,02.CompJellyNCC (DFA),Moon.jelly__2025,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+13,PreyNCC,WA/OR,02.CompJellyNCC (DFA),Pyrosoma.atlanticum__2025,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+14,PreyNCC,WA/OR,02.CompJellyNCC (DFA),Sea.nettle__2025,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+15,PreyNCC,WA/OR,03.FishPreyNCC (DFA),IchNear_2026,NHL,Transect Line,Direct Survey,https://www.fisheries.noaa.gov/west-coast/science-data/ocean-conditions-indicators-trends
+16,PreyNCC,WA/OR,03.FishPreyNCC (DFA),YH Common murre diet - Herring/Sardines - NoCC,CCIEA website,Point / Colony,Direct Survey,-
+17,PreyNCC,WA/OR,03.FishPreyNCC (DFA),YH Common murre diet - Rockfish - NoCC,CCIEA website,Point / Colony,Direct Survey,-
+18,PreyNCC,WA/OR,03.FishPreyNCC (DFA),YH Common murre diet - Sandlance - NoCC,CCIEA website,Point / Colony,Direct Survey,-
+19,PreyNCC,WA/OR,03.FishPreyNCC (DFA),YH Common murre diet - Smelt - NoCC,CCIEA website,Point / Colony,Direct Survey,-
+20,PreyNCC,WCVI,03.FishPreyNCC (DFA),lag_log_abund_anchovy,DFO,Regional Domain,Spatial Model,-
+21,PreyNCC,WA/OR,03.FishPreyNCC (DFA),DI Rhinoceros auklet diet - Rockfish - NoCC,CCIEA website,Point / Colony,Direct Survey,-
+22,PreyNCC,WA/OR,03.FishPreyNCC (DFA),Surfsmelt - NCC,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+23,PreyNCC,WA/OR,03.FishPreyNCC (DFA),Whitebait smelt - NCC,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+24,PreyNCC,WA/OR,03.FishPreyNCC (DFA),YOY rockfish - NCC,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+25,PreyNCC,NCC,03.FishPreyNCC,HakeAge1_2025,Hake stock assessment,Stock / Basin,Population Model,Grandin et al 2024
+26,PreyNCC,WA/OR,04.CompFishNCC,marketsquid_gam,MuhlingB SDM,Regional Domain,Spatial Model,-
+27,PreyNCC,WA/OR,04.CompFishNCC,California.market.squid__2025,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+28,PreyNCC,WA/OR,04.CompFishNCC,Pacific.pompano__2025,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+29,PreyNCC,WA/OR,04.CompFishNCC,Sablefish__2025,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+30,PreyNCC,WA/OR,05.ForageFishNCC (DFA),Northern anchovy - NCC,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+31,PreyNCC,WCVI,05.ForageFishNCC (DFA),log_abund_pacific_herring,DFO,Regional Domain,Spatial Model,-
+32,PreyNCC,WCVI,05.ForageFishNCC (DFA),log_abund_pacific_sardine,DFO,Regional Domain,Spatial Model,-
+33,PreyNCC,WA/OR,05.ForageFishNCC (DFA),sardine_gam,MuhlingB SDM,Regional Domain,Spatial Model,-
+34,PreyNCC,WA/OR,05.ForageFishNCC (DFA),Pacific sardine - NCC,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+35,PreyNCC,WA/OR,05.ForageFishNCC,anchovy_gam,MuhlingB SDM,Regional Domain,Spatial Model,-
+36,PreyNCC,WA/OR,05.ForageFishNCC (DFA),herring_gam,MuhlingB SDM,Regional Domain,Spatial Model,-
+37,PreyNCC,WA/OR,05.ForageFishNCC,Pacific herring - NCC,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+38,Growth,WA/OR,06.Cond1NCC,Lmu_IntSprMayH,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+39,Growth,WA/OR,06.Cond1NCC (DFA),IGF_mu_2025,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+40,Growth,WA/OR,06.Cond1NCC (DFA),StomFull.Jun_2025,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+41,Growth,WA/OR,06.Cond1NCC,Lmu_IntSprJunH_2025,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+42,Growth,WA/OR,06.Cond1NCC,Lmu_IntSprMayW_2025,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+43,Growth,WA/OR,06.Cond1NCC,StomFull.May_2025,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+44,Abundance,WA/OR,07.Cond2NCC,cpue_IntSprJunHW_2025,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+45,PredNCC,WA/OR,08.PredBirdNCC (DFA),Brown_peli_1_WS_2026,WPbirds,Transect Line,Direct Survey,-
+46,PredNCC,WA/OR,08.PredBirdNCC (DFA),Caspian_tern_2_WS_2026,WPbirds,Transect Line,Direct Survey,-
+47,PredNCC,WA/OR,08.PredBirdNCC (DFA),Common_murre_9_WS_2026,WPbirds,Transect Line,Direct Survey,-
+48,PredNCC,WA/OR,08.PredBirdNCC (DFA),Cormorants_4_WS_2026,WPbirds,Transect Line,Direct Survey,-
+49,PredNCC,WA/OR,08.PredBirdNCC (DFA),DC_corm_3_WS_2026,WPbirds,Transect Line,Direct Survey,-
+50,PredNCC,WA/OR,08.PredBirdNCC (DFA),Fish_eating_alcids_5_WS_2026,WPbirds,Transect Line,Direct Survey,-
+51,PredNCC,WA/OR,08.PredBirdNCC (DFA),Shearwaters_11_WS_2026,WPbirds,Transect Line,Direct Survey,-
+52,PredNCC,WA/OR,08.PredBirdNCC (DFA),Sooty_shrw_10_WS_2026,WPbirds,Transect Line,Direct Survey,-
+53,PredNCC,WA/OR,08.PredBirdNCC (DFA),Western_grebe_6_WS_2026,WPbirds,Transect Line,Direct Survey,-
+54,PredNCC,WA/OR,08.PredBirdNCC (DFA),shearwater,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+55,PredNCC,WA/OR,08.PredBirdNCC,murre,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+56,PredNCC,WA/OR,08.PredBirdNCC,Large_gulls_7_WS_2026,WPbirds,Transect Line,Direct Survey,-
+57,PredNCC,WA/OR,08.PredBirdNCC,Loons_8_WS_2026,WPbirds,Transect Line,Direct Survey,-
+58,PredNCC,WA/OR,09.PredFishNCC (DFA),sablefish,NWFSC WCGFS,Survey Grid,Direct Survey,Keller et al 2017
+59,PredNCC,WA/OR,09.PredFishNCC (DFA),Chinook abundance Snake fall,CCIEA website,Stock / Basin,Direct Survey,-
+60,PredNCC,WA/OR,09.PredFishNCC (DFA),Chinook abundance Snake spr-sum,CCIEA website,Stock / Basin,Direct Survey,-
+61,PredNCC,WA/OR,09.PredFishNCC (DFA),Chinook abundance Upper Columbia spr,CCIEA website,Stock / Basin,Direct Survey,-
+62,PredNCC,WA/OR,09.PredFishNCC (DFA),blackRockfish_2025,Status Report 2023 Washington,Stock / Basin,Population Model,Cope et al 2023
+63,PredNCC,BC,09.PredFishNCC (DFA),iphc20_pacifichalibut_all,DFO,Survey Grid,Spatial Model,-
+64,PredNCC,BC,09.PredFishNCC (DFA),iphc20_longnoseskate_all,DFO,Survey Grid,Spatial Model,-
+65,PredNCC,WA/OR,09.PredFishNCC (DFA),Jack mackerel - NCC,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+66,PredNCC,WA/OR,09.PredFishNCC (DFA),lingcodSA_2026,Lingcod Stock Assessment,Stock / Basin,Population Model,Taylor et al 2021
+67,PredNCC,WA/OR,09.PredFishNCC (DFA),lingcod,-,Stock / Basin,Population Model,-
+68,PredNCC,WA/OR,09.PredFishNCC (DFA),Pacific spiny dogfish - NCC,JSOES,Survey Grid,Direct Survey,Teel et al 2015
+69,PredNCC,WA/OR,09.PredFishNCC (DFA),stripetail rockfish,NWFSC WCGFS,Survey Grid,Direct Survey,Keller et al 2017
+70,PredNCC,NCC,09.PredFishNCC_b (DFA),HakeAge5Plus_2025,Hake stock assessment,Stock / Basin,Population Model,Grandin et al 2024
+71,PredNCC,WA/OR,09.PredFishNCC_b (DFA),Pacific spiny dogfish,NWFSC WCGFS,Survey Grid,Direct Survey,Keller et al 2017
+72,PredNCC,WA/OR,09.PredFishNCC_b (DFA),darkblotched rockfish,NWFSC WCGFS,Survey Grid,Direct Survey,Keller et al 2017
+73,PredNCC,WA/OR,09.PredFishNCC_b (DFA),greenstriped rockfish,NWFSC WCGFS,Survey Grid,Direct Survey,Keller et al 2017
+74,PredNCC,WA/OR,09.PredFishNCC_b (DFA),hakeFisheryWA.cpue,HakeTeam,Stock / Basin,Population Model,-
+75,PredNCC,BC,09.PredFishNCC_b (DFA),iphc20_bigskate_all,DFO,Survey Grid,Spatial Model,-
+76,PredNCC,WA/OR,09.PredFishNCC_b (DFA),jackmackerel_gam,MuhlingB SDM,Regional Domain,Spatial Model,-
+77,PredNCC,WA/OR,09.PredFishNCC_b (DFA),pacificmackerel_gam,MuhlingB SDM,Regional Domain,Spatial Model,-
+78,PredAK,WA/OR,10.PredMammalNCC_CR (DFA),AllSeaLionsBonn_2025_adultyr,ACOE,Point / Colony,Direct Survey,-
+79,PredAK,WA/OR,10.PredMammalNCC_CR (DFA),AllSeaLionsEMB_2025_adultyr,ODFW,Point / Colony,Direct Survey,-
+80,PredAK,BC,10.PredMammalNCC_BCAK,Killer.whales.NR.BC_2026_adultyr,DFO,Stock / Basin,Population Model,DFO 2023
+81,PredAK,WA/OR,10.PredMammalNCC (DFA),Steller_s_l_WS_2026_adultyr,WPbirds,Transect Line,Direct Survey,-
+82,PredAK,WA/BC/AK,10.PredMammalNCC_BCAK,ssl.est.wholerange_adultyr,Chasco Ward,Stock / Basin,Population Model,-
+83,PredAK,WA/OR,10.PredMammalNCC (DFA),Californian_s_l_WS_2026_adultyr,WPbirds,Transect Line,Direct Survey,-
+84,PredAK,WA/OR,10.PredMammalNCC,Harbour_s_WS_2026_adultyr,WPbirds,Transect Line,Direct Survey,-
+85,PredAK,WA/OR,10.PredMammalNCC,Northern_f_s_WS_2026_adultyr,WPbirds,Transect Line,Direct Survey,-
+86,PredAK,BC,10.PredMammalNCC_BCAK,harbour_seal_DFO_WCVI,pacea github dfo,Stock / Basin,Population Model,DFO (2022; SAR 2022/034)
+87,PredAK,WA/OR,10.PredMammalNCC_BCAK,harbour_seal_DFO_Coastwide,pacea github dfo,Stock / Basin,Population Model,DFO (2022; SAR 2022/034)
+88,PredNCC,WA/OR,11.PredMammalSmolt (DFA),Harbour_p_WS_2026,WPbirds,Transect Line,Direct Survey,-
+89,PredNCC,WA/OR,11.PredMammalSmolt (DFA),Harbour_s_WS_2026,WPbirds,Transect Line,Direct Survey,-
+90,PreyAK,WCVI,12.ZooPreyAK (DFA),log_biomass_amphipod_wcvi_shelf_summer,DFO,Survey Grid,Spatial Model,-
+91,PreyAK,WCVI,12.ZooPreyAK,log_biomass_decapod_larvae_wcvi_shelf_summer,DFO,Survey Grid,Spatial Model,-
+92,PreyAK,WCVI,12.ZooPreyAK (DFA),log_biomass_euphusiid_wcvi_shelf_summer,DFO,Survey Grid,Spatial Model,-
+93,PreyAK,WCVI,12.ZooPreyAK,log_biomass_mysid_wcvi_shelf_summer,DFO,Survey Grid,Spatial Model,-
+94,PreyAK,WAI,12.ZooPreyAK (DFA),Crested Auklet reproductive success,AKIEA website,Point / Colony,Direct Survey,-
+95,PreyAK,WAI,12.ZooPreyAK (DFA),Least Auklet reproductive success,AKIEA website,Point / Colony,Direct Survey,-
+96,PreyAK,EGOA,12.ZooPreyAK (DFA),Zooplankton Density Icy Strait (#/m3),AKIEA website,Point / Colony,Direct Survey,-
+97,PreyAK,WGOA,12.ZooPreyAK,WGOA_DFA_lowerTrophic_2026,Ferris et al 2025,Regional Domain,Empirical Index,Ferris et al 2025
+98,PreyAK,EGOA,12.ZooPreyAK (DFA),EGOA_DFA_lowerTrophic_2026,Ferris et al 2025,Regional Domain,Empirical Index,Ferris et al 2025
+99,PreyAK,WGOA,13.FishPreyAK (DFA),WGOA_DFA_midTrophic_2026,Ferris et al 2025,Regional Domain,Empirical Index,Ferris et al 2025
+100,PreyAK,EGOA,13.FishPreyAK (DFA),EGOA_DFA_midTrophic_2026,Ferris et al 2025,Regional Domain,Empirical Index,Ferris et al 2025
+101,PreyAK,EGOA,13.FishPreyAK (DFA),Sitka Herring Mature Biomass (tons),AKIEA website,Point / Colony,Direct Survey,-
+102,PreyAK,WGOA,13.FishPreyAK (DFA),WGOA_DFA_seabirds_2026,Ferris et al 2025,Regional Domain,Empirical Index,Ferris et al 2025
+103,PreyAK,EGOA,13.FishPreyAK,EGOA_DFA_seabirds_2026,Ferris et al 2025,Regional Domain,Empirical Index,Ferris et al 2025
+104,PreyAK,WGOA,13.FishPreyAK (DFA),Capelin,AKIEA website,Point / Colony,Direct Survey,-
+105,PreyAK,BC,13.FishPreyAK (DFA),est_log_abund_herring_recruits,DFO,Stock / Basin,Population Model,-
+106,PreyAK,GOA,13.FishPreyAK,pollockGOA_age1and2,Pollock GOA Stock Assessment,Stock / Basin,Population Model,-
+107,PreyAK,BC,13.FishPreyAK (DFA),HerringSSB_BCcoast_wcvi_cc_prd,pacea github dfo,Stock / Basin,Population Model,DFO 2024; SR 2024/001
+108,PreyAK,Asia,14.CompAK (DFA),pinkSalmonAsia_2025,Ruggerone,Stock / Basin,Empirical Index,-
+109,PreyAK,Asia and North America,14.CompAK (DFA),pinkSalmon_2025,Ruggerone,Stock / Basin,Empirical Index,-
+110,PreyAK,North America,14.CompAK,pinkSalmonNorthAmerica_2025,Ruggerone,Stock / Basin,Empirical Index,-
+111,PreyAK,GOA,14.CompAK (DFA),sablefishRecruitment_predAK_2026,Sablefish AK stock assessment,Stock / Basin,Population Model,-
+112,PredAK,GOA,15.PredFishAK (DFA),spinyDogfishGoA_predAK_2026,Shark Stock Assessment,Regional Domain,Empirical Index,Tribuzio et al 2023
+113,PredAK,WA/BC/AK,15.PredFishAK (DFA),halibutBiomassAge8plus_predAK_2026_adultyr,Internatl Pac Halibut Commission,Stock / Basin,Population Model,-
+114,PredAK,BSAI,15.PredFishAK_b (DFA),sleeperSharkBSAI_predAK_2026,Shark Stock Assessment,Regional Domain,Empirical Index,Tribuzio et al 2023
+115,PredAK,GOA,15.PredFishAK_b (DFA),sleeperSharkGoA_predAK_2026,Shark Stock Assessment,Regional Domain,Empirical Index,Tribuzio et al 2023
+116,PredAK,BSAI,15.PredFishAK_b,spinyDogfishBSAI_predAK_2026,Shark Stock Assessment,Regional Domain,Empirical Index,Tribuzio et al 2023
+117,PredAK,BSAI,15.PredFishAK_b,salmonSharkBSAI_predAK_2026,Shark Stock Assessment,Regional Domain,Empirical Index,Tribuzio et al 2023
+118,PredAK,GOA,15.PredFishAK_b,salmonSharkGoA_predAK_2026,Shark Stock Assessment,Regional Domain,Empirical Index,Tribuzio et al 2023
+119,PredAK,BSAI,15.PredFishAK_c (DFA),sleeperSharkBSAI_predAK_2026_adultyr,Shark Stock Assessment,Regional Domain,Empirical Index,Tribuzio et al 2023
+120,PredAK,GOA,15.PredFishAK_c (DFA),sleeperSharkGoA_predAK_2026_adultyr,Shark Stock Assessment,Regional Domain,Empirical Index,Tribuzio et al 2023
+121,PredAK,BSAI,15.PredFishAK_c,salmonSharkBSAI_predAK_2026_adultyr,Shark Stock Assessment,Regional Domain,Empirical Index,Tribuzio et al 2023
+122,PredAK,GOA,15.PredFishAK_c,salmonSharkGoA_predAK_2026_adultyr,Shark Stock Assessment,Regional Domain,Empirical Index,Tribuzio et al 2023
+123,PredAK,GOA,15.PredFishAK,pollockGOA_SSB,Pollock GOA Stock Assessment,Stock / Basin,Population Model,-
+124,PredAK,GOA,15.PredFishAK,pollockGOA_SSB_lag1,Pollock GOA Stock Assessment,Stock / Basin,Population Model,-
+125,PredAK,GOA,15.PredFishAK (DFA),ArrowtoothFlounderFSB,Arrowtooth GOA stock assessment,Stock / Basin,Population Model,-
+126,PredAK,GOA,15.PredFishAK (DFA),PacificCodGOA_FSB,PacificCod GOA stock assessment,Stock / Basin,Population Model,-
+127,PredAK,GOA,15.PredFishAK,sablefishAK_biomass3plus,Sablefish AK stock assessment,Stock / Basin,Population Model,-
+128,PredAK,GOA,15.PredFishAK,sablefishAK_biomass4plus,Sablefish AK stock assessment,Stock / Basin,Population Model,-
+129,SAR,NCC,16.SAR (DFA),SAR_2025,CBR DART website,Stock / Basin,Empirical Index,CBR 2024
+130,SAR,NCC,16.SAR (DFA),sar.UCsprCh_2025,CBR DART website,Stock / Basin,Empirical Index,CBR 2024
+131,climate,NCC,21.Climate (DFA),Habitat compression index - 43.5-48N,erddap,Regional Domain,Ocean Model,-
+132,climate,EGOA,21.Climate (DFA),SST Jun-Aug,AFSC reem ecoweb,Regional Domain,Ocean Model,Ferris et al 2025
+133,climate,BC,21.Climate (DFA),sst_bccm_full_grid_mean_aprmayjun,pacea github dfo,Stock / Basin,Population Model,Pena et al 2019

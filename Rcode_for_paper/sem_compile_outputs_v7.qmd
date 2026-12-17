@@ -10,7 +10,7 @@ format:
     geometry:
       - margin=1in
     toc: true
-    toc-depth: 2
+    toc-depth: 3
     number-sections: true
     colorlinks: true
     fig-pos: "H"
@@ -32,8 +32,49 @@ execute:
   warning: false
   message: false
 ---
+\newpage
   
-  \newpage
+# Introduction
+
+## Figure: Map of verified salmon migration with size and depth
+### Should I show 1-3 of these figures?
+
+```{r}
+#| label: fig-obj0-salmon-only-map-sparse
+#| fig-cap: "Map of verified interior Columbia River spring Chinook salmon migration pathway showing juvenile growth as they move north and return of adults to the natal river by the relative size of icons (icon size is rough). Icon color reflects tendency to move into deeper water (darker blue) as they grow. All age classes primarily utilize the surface (top 30 m)."
+#| fig-align: center
+#| fig-pos: "H"
+#| out-width: "80%"
+knitr::include_graphics("03_figs_tables/salmon_migration_maps/figs/01_map_salmon_sparse.png")
+```
+
+## Figure: Map of hypothesized salmon migration with size and depth
+### Questions 
+Should I add question marks to the speculated distribution? Not show this at all? I could somehow summarize all the surveys that have NOT found them. My logic is that we know where they aren't, and that only leaves the gyre below the surface unsampled.
+
+```{r}
+#| label: fig-obj0-salmon-only-map-circle
+#| fig-cap: "Hypothesized spatial occupation of age 2-4 in between leaving the coast and adult return."
+#| fig-align: center
+#| fig-pos: "H"
+#| out-width: "80%"
+knitr::include_graphics("03_figs_tables/salmon_migration_maps/map_layer_with_salmon_circle_icons.png")
+```
+
+## Figure: Map of verified salmon migration and indicators
+### Note
+This map needs a lot more work. E.g., add Seward line and AK differentiation btw EGOA, WGOA, maybe BSAI? etc. This is the presentation version, not publication version.Is bathymetry necessary? Lots of questions.
+
+```{r}
+#| label: fig-obj0-salmon-map-all-data
+#| fig-cap: "Spatial domain of salmon migration and approximate indicator coverage."
+#| fig-align: center
+#| fig-pos: "H"
+#| out-width: "80%"
+knitr::include_graphics("03_figs_tables/salmon_migration_maps/figs/04_map_alldata_offline_v3.png")
+```
+
+\newpage
 
 # Methods
 ## Table: Indicator categories (general)
@@ -47,21 +88,21 @@ execute:
 library(tidyverse)
 library(knitr)
 
-path <- "C:/Users/Lisa.Crozier/Documents/Marine survival/SEM-DFO-LisaXP/Rcode_for_paper/Routput_for_paper/Supplements/guilds.csv"
+path<-"C:/Users/Lisa.Crozier/Documents/Marine survival/Doug results/analyzeAKindices/guilds.csv"
 
 doug_guilds <- read.csv(path, stringsAsFactors = FALSE, row.names = NULL, na.strings = c("", "NA")) %>%
-  filter(!is.na(Lisa_15Oct2026)) %>%
-  select(ID, SEMnode, region, subregion, Lisa_21oct26, indicator, source_short, source_raw) %>%
-  arrange(Lisa_21oct26)
+  filter(!is.na(Lisa_22oct26)) %>%
+  select(ID, SEMnode, region, subregion, Lisa_22oct26, indicator, source_short, source_raw) %>%
+  arrange(Lisa_22oct26)
 
 indicator_table_data <- doug_guilds %>%
   filter(SEMnode %in% c("PreyNCC", "PredNCC", "PreyAK", "PredAK", "Growth", "Abundance", "SAR")) %>%
   group_by(SEMnode) %>%
   summarise(
-    N_Screened = sum(!is.na(Lisa_21oct26) & Lisa_21oct26 != ""),
+    N_Screened = sum(!is.na(Lisa_22oct26) & Lisa_22oct26 != ""),
     # Use \newline inside m{} columns and escape underscores for LaTeX
     Subguild_Codes = paste(
-      gsub("_", "\\\\_", unique(Lisa_21oct26[Lisa_21oct26 != "" & !is.na(Lisa_21oct26)])),
+      gsub("_", "\\\\_", unique(Lisa_22oct26[Lisa_22oct26 != "" & !is.na(Lisa_22oct26)])),
       collapse = " \\newline "
     ),
     .groups = "drop"
@@ -231,13 +272,29 @@ tbl_latex <- sub("\\\\midrule\\s*\\\\bottomrule", "\\\\bottomrule", tbl_latex)
 
 cat("\\small\n", tbl_latex, "\n\\normalsize\n", sep = "")
 ```
+
 \newpage
-# Objective 1: Ecosystem Drivers Supported Via Variable Importance
+
+## Table: Placeholder - need to update table: Rationale for alternative prey and spatial overlap indicators
+
+```{r}
+#| label: fig-obj0-altprey-assignments
+#| fig-cap: "Primary prey and rationale for spatial overlap and prey switching across predator guilds."
+#| fig-align: center
+#| fig-pos: "H"
+#| out-width: "80%"
+knitr::include_graphics("figures/trophic_interaction_table.png")
+```
+
+\newpage
+
+# Results
+## Objective 1: Indicator short list -- update names when we finalize them
 
 Overview
 Model selection across candidate single-indicator structural equation models (SEMs) evaluated the relative influence of coastal Northern California Current (NCC) and Gulf of Alaska (AK) drivers on early marine survival (SAR). Multi-model inference via Akaike weights ($w_i$) was calculated across all statistically valid models ($p(\chi^2) \ge 0.05$, $\text{CFI} \ge 0.80$, $\text{SRMR} \le 0.10$, $\text{AGFI} \ge 0.80$) following baseline exclusions (`sablefishAK_biomass4plus` and `pollockGOA_SSB_lag1`).
 
-## Figure: Relative Variable Importance across Ecosystem Indicators
+### Figure: Relative Variable Importance across Ecosystem Indicators
 Relative variable importance ($w_i$) across all ecosystem indicators meeting the $\max(w_i) \ge 0.05$ threshold, comparing sequential mediation (DAG 1A) and direct growth mediation (DAG 1B) topologies across the 24-year complete dataset and 19-year expanded series.
 
 ```{r}
@@ -250,10 +307,14 @@ knitr::include_graphics("Outputs/figures/obj2_fig1_variable_importance_barchart.
 
 \newpage
 
-# Objective 2: Test hypotheses
+## Objective 2: Relative support for hypotheses -- colors hard to see
+
+Overview
+We tested whether path coefficients were consistent with predictions based on bigger-is-better and top-down regulation processes, as well as top-down regulation after predator impacts were modulated, and finally, NCC-only vs full migration domain hypotheses
 
 
-## Table: Consistency of coefficient sign and significance with hypothesized mechanisms
+### Table: Consistency of coefficient sign and significance with hypothesized mechanisms
+See Table S3 for more detail on the sign and significance of path coefficients by individual indicator. 
 
 ```{r}
 #| label: tbl-obj1-hypotests
@@ -264,6 +325,7 @@ knitr::include_graphics("Outputs/figures/obj2_fig1_variable_importance_barchart.
 library(tidyverse)
 library(knitr)
 
+options(knitr.kable.NA = "")
 tbl_latex <- read_csv("Outputs/data/obj1_table2_display_main.csv", show_col_types = FALSE) %>%
   kable(
     format = "latex",
@@ -286,6 +348,7 @@ tbl_latex <- sub(
   fixed = TRUE
 )
 
+
 spanner <- r"(\toprule
  &  &  & \multicolumn{2}{c}{\textbf{Sequential Mediation (DAG 1A)}} & \multicolumn{2}{c}{\textbf{Direct Growth (DAG 1B)}} \\
 \cmidrule(lr){4-5} \cmidrule(lr){6-7}
@@ -301,7 +364,7 @@ cat(
 )",
   tbl_latex,
   r"(
-\vspace{4pt}
+\vspace{10pt}
 \begin{minipage}{\linewidth}
 \footnotesize\textit{Note:} Evaluated across valid models with $\Delta\text{AIC} \le 5.0$ relative to the top valid model per configuration. \textbf{Supported}: $\ge 50\%$ significant ($p < 0.05$) in hypothesized direction; \textbf{Flipped Sign}: $\ge 50\%$ significant in counter-intuitive direction; \textbf{NS}: $< 50\%$ significant.
 \end{minipage}
@@ -312,14 +375,14 @@ cat(
 ```
 
 \newpage
-# Objective 3: Direct vs. Modulated Predation Topologies
+## Objective 3: Direct vs. Modulated Predation Topologies
 
-## Overview
+Overview
 To address counter-intuitive positive relationships between raw predator abundance and salmon survival, candidate predators were evaluated under an effective predation framework ($P_{\text{eff}}$):
 $$P_{\text{eff}} = P_{\text{norm}} \cdot \text{SST}_{\text{gate}} \cdot (1 - \text{AltPrey}_{\text{gate}})$$
 where thermal spatial overlap ($\text{SST}$) and alternative forage buffering ($\text{AltPrey}$) were scaled with a 0.2 baseline floor to prevent complete zero-multiplication.
 
-## Table: Effective Predation ($P_{\text{eff}}$) Model Comparisons
+### Table: Effective Predation ($P_{\text{eff}}$) Model Comparisons
 
 ```{r}
 #| label: tbl-obj3-peff
@@ -347,7 +410,10 @@ tbl_latex <- read_csv("Outputs/data/obj3_table_display_24yr.csv", show_col_types
 # Wrap Predator (1.20in) and Alt. Prey Pool (1.35in) so the 8 columns fit within 6.5in
 tbl_latex <- sub(
   r"({lcrllcrr})",
-  r"({>{\raggedright\arraybackslash}m{1.20in} c r l >{\raggedright\arraybackslash}m{1.35in} c r r})",
+  r"({>{\raggedright\arraybackslash}m{1.35in} 
+  c r >{\raggedright\arraybackslash}m{0.72in} 
+  >{\raggedright\arraybackslash}m{1.25in} 
+  c r r})",
   tbl_latex,
   fixed = TRUE
 )
@@ -367,7 +433,7 @@ cat(
 )",
   tbl_latex,
   r"(
-\vspace{4pt}
+\vspace{10pt}
 \begin{minipage}{\linewidth}
 \footnotesize\textit{Note:} $P_{\text{eff}}$ attenuates predation via temperature gating ($P \times \text{SST}$) and/or alternative prey buffering ($P \times [1 - \text{AltPrey}]$). Bold green values indicate statistically significant negative top-down impacts ($\beta < 0$, $p \le 0.05$) or model improvements ($\Delta\text{AIC} < 0$). Bold red values in Nominal $\beta$ ($p$) indicate counter-intuitive positive nominal relationships ($\beta > 0$, $p < 0.20$).
 \end{minipage}
@@ -377,203 +443,643 @@ cat(
 )
 
 ```
+
 \newpage
 
-# Objective 4: Latent models
+## Objective 4: Latent models
+Overview
+Our initial objective, to rank order single indicators within each SEM node, did not reflect the fact that many indicators within each node are reacting to a shared driver, such as greater productivity or warmer temperatures. To test which suites of indicators could be acting together and may be difficult to parse, we explored latent SEM models in which bottom up and top down time series reflect a larger process -- e.g., greater ocean productivity drives a suite of responses in prey, competitors and predators and it is these cumulative effects that drive salmon survival. 
 
-## Figures: Latent DAGS
-
+### Figures: Latent DAGS
+#### Model 1: Mammals
 ```{r}
-#| label: fig-latent-dags
-#| fig-cap: "Latent structural equation models comparing subarctic hypotheses while controlling for Northern California Current (NCC) prey-driven growth and predator-driven CPUE."
-#| fig-subcap:
-#|   - "Model M1: Marine mammal predators ($P_{\\text{eff}}$)."
-#|   - "Model M2: Subarctic fish and shark predators ($P_{\\text{eff}}$)."
-#|   - "Model M3: North American pink salmon abundance."
-#| layout-ncol: 1
+#| label: fig-latent-dag-m1
+#| fig-cap: "Latent structural equation model M1: Marine mammal predators ($P_{\\text{eff}}$) with decomposed Northern California Current (NCC) prey and fish predators."
 #| fig-align: center
 #| fig-pos: "H"
 #| out-width: "100%"
-#| dpi: 600
 
-knitr::include_graphics(c(
-  "Outputs/plots/latent_dags/M1_mammals_preyNCC7_predNCC.png",
-  "Outputs/plots/latent_dags/M2_fish_preyNCC7_predNCC.png",
-  "Outputs/plots/latent_dags/M3_pinkNA_preyNCC7_predNCC.png"
-))
+knitr::include_graphics("Outputs/plots/latent_dags/M1_mammals_preyNCC7_predNCC.png")
+
 ```
 
 
 \newpage
 
-
-## Table: Model Diagnostics
-
+#### Model 2: Fish predators
 ```{r}
-#| label: tbl-obj4-latent-fit-summary
-#| tbl-cap: "Goodness-of-fit diagnostics, AIC, and explained variance ($R^2$) across the three decomposed multi-basin latent SEM architectures (M1–M3). Note: Raw AIC values are not directly comparable across models due to differing subarctic indicator sets."
-#| tbl-pos: "H"
+#| label: fig-latent-dag-m2
+#| fig-cap: "Latent structural equation model M2: Subarctic fish and shark predators ($P_{\\text{eff}}$) with decomposed Northern California Current (NCC) prey and fish predators."
+#| fig-align: center
+#| fig-pos: "H"
+#| out-width: "100%"
 
-library(tidyverse)
-library(knitr)
-
-fit_table_path <- "Outputs/data/obj4_latent_models_fit_and_r2_summary.csv"
-
-if (file.exists(fit_table_path)) {
-  read_csv(fit_table_path, show_col_types = FALSE) %>%
-    kable(
-      booktabs = TRUE,
-      col.names = c("Model Architecture", "$\\chi^2 / \\text{df}$", "AIC", "CFI", "SRMR",
-                    "Growth $R^2$", "CPUE $R^2$", "SAR $R^2$"),
-      digits = c(0, 0, 1, 3, 3, 2, 2, 2),
-      align = c("l", "r", rep("r", 6)),
-      escape = FALSE
-    )
-}
+knitr::include_graphics("Outputs/plots/latent_dags/M2_fish_preyNCC7_predNCC.png")
 ```
 
 \newpage
 
+#### Model 3: Competition from pink salmon
+```{r}
+#| label: fig-latent-dag-m3
+#| fig-cap: "Latent structural equation model M3: North American pink salmon abundance with decomposed Northern California Current (NCC) prey and fish predators."
+#| fig-align: center
+#| fig-pos: "H"
+#| out-width: "100%"
 
-# Supplementary Material
+knitr::include_graphics("Outputs/plots/latent_dags/M3_pinkNA_preyNCC7_predNCC.png")
+```
 
-## Table S2:  Resolution of topology --early vs late growth effects
 
-Relative variable importance ($w_i$) across all ecosystem indicators meeting the $\max(w_i) \ge 0.05$ threshold, comparing sequential mediation (DAG 1A) and direct growth mediation (DAG 1B) topologies across the 24-year complete dataset and 19-year expanded series.
+
+\newpage
+
+## Objective 5. Comparison of NCC-only vs NCC + AK models
 
 ```{r}
-#| label: tbl-obj1-dag1AvB
-#| tbl-cap: "Goodness-of-fit and information-theoretic comparison of top 10 models in DAG 1A vs. DAG 1B."
+#| label: tbl-dual-arena-comparison
+#| tbl-cap: "Single- vs. Dual-Arena SEM comparisons predicting Chinook salmon smolt-to-adult survival (SAR) when adding individual Subarctic Alaska consumers to the Early Marine NCC baseline (excluding PreyAK), alongside reduced models dropping non-significant NCC Growth (p > 0.05)."
 #| tbl-pos: "H"
 #| results: asis
 
 library(tidyverse)
 library(knitr)
 
-# 1. Directory Setup (Long & Short Sweeps)
-base_sweep_dir <- "C:/Users/Lisa.Crozier/Documents/Marine survival/Doug results/2026_10_23_SEM/shiftLisa_1_Lisa_22oct26"
+disp_df <- read_csv(
+  "Outputs/data/obj4_table1_dual_arena_excl_akprey_display.csv",
+  col_types = cols(.default = "c"),
+  show_col_types = FALSE
+) %>%
+  mutate(
+    model_label  = gsub("_", "\\\\_", model_label),
+    Growth_Disp  = gsub("—", "--", Growth_Disp),
+    CPUE_Disp    = gsub("—", "--", CPUE_Disp),
+    Hake_Disp    = gsub("—", "--", Hake_Disp),
+    Ocean_Disp   = gsub("—", "--", Ocean_Disp),
+    gating_clean = gsub("—", "--", gating_clean)
+  )
 
-res_1a_long_raw  <- read.csv(file.path(base_sweep_dir, "DAG1A_long",  "SEMresultsByClus.csv"), stringsAsFactors = FALSE)
-res_1b_long_raw  <- read.csv(file.path(base_sweep_dir, "DAG1B_long",  "SEMresultsByClus.csv"), stringsAsFactors = FALSE)
-res_1a_short_raw <- read.csv(file.path(base_sweep_dir, "DAG1A_short", "SEMresultsByClus.csv"), stringsAsFactors = FALSE)
-res_1b_short_raw <- read.csv(file.path(base_sweep_dir, "DAG1B_short", "SEMresultsByClus.csv"), stringsAsFactors = FALSE)
+# Build grouped rows with full-width bold section banners
+groups <- unique(disp_df$arena_type)
+grouped_rows <- list()
+row_seps <- character(0)
 
-# 2. Filter Valid Models (Liberal Thresholds)
-filter_valid_sem <- function(df) {
-  df %>%
-    filter(
-      !is.na(AIC),
-      p_Chi2 >= 0.05,
-      CFI    >= 0.80,
-      SRMR   <= 0.10,
-      AGFI   >= 0.80
-    ) %>%
-    arrange(AIC)
-}
-
-valid_1a_long  <- filter_valid_sem(res_1a_long_raw)
-valid_1b_long  <- filter_valid_sem(res_1b_long_raw)
-valid_1a_short <- filter_valid_sem(res_1a_short_raw)
-valid_1b_short <- filter_valid_sem(res_1b_short_raw)
-
-# 3. Build Formatted Panel Data Frame (Pre-formatted strings preserve trailing zeros)
-prep_panel_df <- function(valid_a, valid_b, panel_name, top_n = 10) {
-  top_a <- valid_a %>% slice_head(n = top_n)
-  top_b <- valid_b %>% slice_head(n = top_n)
+for (g_idx in seq_along(groups)) {
+  g_name <- groups[g_idx]
+  sub_df <- disp_df %>% filter(arena_type == g_name) %>% select(-arena_type)
   
-  tibble(
-    Panel         = panel_name,
-    Rank          = as.character(1:top_n),
-    `1A_AIC`      = sprintf("%.2f", top_a$AIC),
-    `1A_CFI`      = sprintf("%.3f", top_a$CFI),
-    `1A_SRMR`     = sprintf("%.3f", top_a$SRMR),
-    `1A_AGFI`     = sprintf("%.3f", top_a$AGFI),
-    `1A_p_Chi2`   = sprintf("%.3f", top_a$p_Chi2),
-    `1B_AIC`      = sprintf("%.2f", top_b$AIC),
-    `1B_CFI`      = sprintf("%.3f", top_b$CFI),
-    `1B_SRMR`     = sprintf("%.3f", top_b$SRMR),
-    `1B_AGFI`     = sprintf("%.3f", top_b$AGFI),
-    `1B_p_Chi2`   = sprintf("%.3f", top_b$p_Chi2),
-    `Delta_AIC`   = sprintf("%.2f", top_a$AIC - top_b$AIC)
+  banner <- tibble(
+    model_label  = paste0("\\multicolumn{9}{l}{\\textbf{", g_name, "}}"),
+    gating_clean = "", Growth_Disp = "", CPUE_Disp = "", Hake_Disp = "",
+    Ocean_Disp = "", r2_Disp = "", aic_Disp = "", dAIC_Disp = ""
   )
+  
+  grouped_rows[[length(grouped_rows) + 1]] <- bind_rows(banner, sub_df)
+  
+  g_seps <- rep("\\addlinespace[1.5pt]", nrow(sub_df) + 1)
+  g_seps[1] <- "\\midrule\\addlinespace[2pt]"
+  if (g_idx < length(groups)) {
+    g_seps[length(g_seps)] <- "\\addlinespace[6pt]\\midrule\\addlinespace[2pt]"
+  }
+  row_seps <- c(row_seps, g_seps)
 }
 
-df_long_panel  <- prep_panel_df(valid_1a_long,  valid_1b_long,  "Panel A: Long / 24-Year Sweep (1998--2021)")
-df_short_panel <- prep_panel_df(valid_1a_short, valid_1b_short, "Panel B: Short / 19-Year Sweep (2003--2021)")
-stacked_df     <- bind_rows(df_long_panel, df_short_panel)
+final_tbl <- bind_rows(grouped_rows)
+row_seps  <- row_seps[seq_len(nrow(final_tbl) - 1)]
 
-# 4. Insert full-width bold Panel subheader rows
-options(knitr.kable.NA = "")
-panels <- unique(stacked_df$Panel)
-
-grouped_rows <- map_dfr(panels, function(p_name) {
-  header_row <- tibble(
-    Rank = paste0("\\multicolumn{12}{l}{\\textbf{", p_name, "}}")
+tbl_tex <- final_tbl %>%
+  kable(
+    format = "latex",
+    booktabs = TRUE,
+    escape = FALSE,
+    linesep = row_seps,
+    col.names = c(
+      r"(\textbf{Model / Subarctic Taxon})",
+      r"(\textbf{Gating})",
+      r"(\textbf{Growth} \newline $\beta$ ($p$))",
+      r"(\textbf{CPUE} \newline $\beta$ ($p$))",
+      r"(\textbf{Hake $\rightarrow$ CPUE} \newline $\beta$ ($p$))",
+      r"(\textbf{$P_{\text{subarctic}}$} \newline $\beta$ ($p$))",
+      r"(\textbf{$R^2$})",
+      r"(\textbf{AIC})",
+      r"(\textbf{$\Delta$AIC})"
+    ),
+    align = c("l", "l", rep("c", 7))
   )
-  body_rows <- stacked_df %>%
-    filter(Panel == p_name) %>%
-    select(-Panel)
-  bind_rows(header_row, body_rows)
-})
 
-# 5. Build raw LaTeX tabular
-tbl_latex <- grouped_rows %>%
+# Add grouped spanner header above columns
+tbl_tex <- sub(
+  r"(\toprule)",
+  paste0(
+    r"(\toprule)", "\n",
+    r"( & & \multicolumn{3}{c}{\textbf{Early Marine NCC Paths}} & \textbf{Subarctic} & \multicolumn{3}{c}{\textbf{Model Fit}} \\)", "\n",
+    r"(\cmidrule(lr){3-5} \cmidrule(lr){6-6} \cmidrule(lr){7-9})"
+  ),
+  tbl_tex,
+  fixed = TRUE
+)
+
+# Collapse trailing empty cells on full-width \multicolumn{9} banner rows
+tbl_tex <- gsub(
+  r"((\\multicolumn\{9\}\{l\}\{.*?\}\})\s*(?:&\s*)+\\\\)",
+  r"(\1 \\\\)",
+  tbl_tex,
+  perl = TRUE
+)
+
+cat(
+  r"(\begingroup
+\fontsize{6.5}{8}\selectfont
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.15}
+)",
+  tbl_tex,
+  r"(
+\endgroup
+)",
+  sep = ""
+)
+
+```
+
+\newpage
+# Supplementary Material
+
+## Table S1: Full list of indicators 
+
+To be done: 
+
+1. Clarify the notes section so it is clear what a data point means and there is some consistency across the table.  
+2. Double check or track down a reference and make sure it actually has useful information
+3. Move ref columns into footnotes, because they are often for the survey, not the indicator.
+4. Re-name the indicator so it is understandable to a general audience.
+5. More consistently cite the source -- e.g, website vs file vs how others could get the data, as opposed to a general reference describing the study. This can probably go in the notes section
+
+
+
+```{r}
+#| label: tbl-s1-indicators
+#| tbl-cap: "Supplementary Table S1. Full list of ecosystem indicators evaluated in the Structural Equation Model (SEM), organized by SEM node, subregion, and functional guild. Indicators labeled (DFA) were consolidated into Dynamic Factor Analysis guild trends prior to screening; all other indicators were evaluated individually."
+#| results: asis
+
+library(tidyverse)
+library(knitr)
+
+s1_df <- read_csv("Outputs/data/obj0_table_S1_display.csv", col_types = cols(.default = "c"), show_col_types = FALSE) %>%
+  mutate(
+    across(everything(), ~ replace_na(.x, "")),
+    # Escape LaTeX special characters (&, %, #, $)
+    across(everything(), ~ gsub("([&%#$])", "\\\\\\1", .x)),
+    # Escape underscores AND allow clean line breaks after underscores so strings never overlap adjacent columns
+    across(everything(), ~ gsub("_", "\\\\_\\\\hspace{0pt}", .x))
+  )
+
+nodes <- unique(s1_df$SEMnode)
+grouped_s1 <- list()
+row_seps   <- character(0)
+
+for (g_idx in seq_along(nodes)) {
+  nd <- nodes[g_idx]
+  sub_nd <- s1_df %>% filter(SEMnode == nd) %>% select(-SEMnode)
+  
+  # Extract the 2-digit node prefix (e.g., "01", "02") from Lisa_22oct26
+  guild_prefix <- substr(sub_nd$Lisa_22oct26, 1, 2)
+  
+  banner <- tibble(
+    Row_ID       = paste0("\\multicolumn{8}{l}{\\textbf{SEM Node: ", nd, "}}"),
+    subregion    = "", Lisa_22oct26 = "", indicator = "",
+    Source_Disp  = "", Scale_Disp = "", Type_Disp = "", Ref_Disp = ""
+  )
+  
+  grouped_s1[[length(grouped_s1) + 1]] <- bind_rows(banner, sub_nd)
+  
+  # Build row separators for this SEM Node block:
+  # Row 1 is the banner -> \midrule below it
+  # Data rows -> add extra vertical space whenever the 2-digit guild prefix changes
+  n_sub  <- nrow(sub_nd)
+  g_seps <- rep("\\addlinespace[1.2pt]", n_sub + 1)
+  g_seps[1] <- "\\midrule\\addlinespace[2pt]"
+  
+  if (n_sub > 1) {
+    for (r_idx in seq_len(n_sub - 1)) {
+      if (guild_prefix[r_idx] != guild_prefix[r_idx + 1]) {
+        g_seps[r_idx + 1] <- "\\addlinespace[15pt]"
+      }
+    }
+  }
+  
+  # Add rule before the next SEM Node banner
+  if (g_idx < length(nodes)) {
+    g_seps[length(g_seps)] <- "\\addlinespace[5pt]\\midrule\\addlinespace[2pt]"
+  }
+  
+  row_seps <- c(row_seps, g_seps)
+}
+
+final_s1 <- bind_rows(grouped_s1)
+row_seps <- row_seps[seq_len(nrow(final_s1) - 1)]
+
+s1_tex <- final_s1 %>%
+  kable(
+    format    = "latex",
+    longtable = TRUE,
+    booktabs  = TRUE,
+    escape    = FALSE,
+    linesep   = row_seps,
+    col.names = c(
+      r"(\textbf{\#})",
+      r"(\textbf{Subreg.})",
+      r"(\textbf{Guild / Node})",
+      r"(\textbf{Indicator})",
+      r"(\textbf{Source})",
+      r"(\textbf{Scale})",
+      r"(\textbf{Type})",
+      r"(\textbf{Reference})"
+    ),
+    align = c(
+      "r",
+      ">{\\raggedright\\arraybackslash}p{0.95cm}",
+      ">{\\raggedright\\arraybackslash}p{2.25cm}",
+      ">{\\raggedright\\arraybackslash}p{2.75cm}",
+      ">{\\raggedright\\arraybackslash}p{1.65cm}",
+      ">{\\raggedright\\arraybackslash}p{1.20cm}",
+      ">{\\raggedright\\arraybackslash}p{1.35cm}",
+      ">{\\raggedright\\arraybackslash}p{2.05cm}"
+    )
+  )
+
+# Collapse trailing empty cells on \multicolumn{8} banner rows
+s1_tex <- gsub(
+  r"((\\multicolumn\{8\}\{l\}\{.*?\}\})\s*(?:&\s*)+\\\\)",
+  r"(\1 \\\\)",
+  s1_tex,
+  perl = TRUE
+)
+
+cat(
+  r"(\begingroup
+\fontsize{6.2}{7.5}\selectfont
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{1.15}
+)",
+  s1_tex,
+  r"(
+\endgroup
+)",
+  sep = ""
+)
+```
+
+Survey & Methodological Notes (by Source and Row #):
+
+JSOES: Indices calculated at the station level and averaged across the June survey grid (zooplankton: volumetric density; forage fish & jellies: station prevalence; seabirds: log-transformed density anomaly).
+
+WPbirds: Irregular spring shipboard surveys off Westport, WA (Apr–Jun), expressed as transect prevalence.
+
+NHL: Biweekly spring/summer copepod biomass anomalies and ichthyoplankton indices along the Newport Hydrographic Line.
+
+CCIEA Seabird Diets: Percent observed prey biomass from common murre and rhinoceros auklet bill loads at Yaquina Head / NCC colonies.
+
+AKIEA / Ferris et al.: Gulf of Alaska (EGOA/WGOA) lower- and mid-trophic DFA indices, Icy Strait summer zooplankton density ($\text{no. m}^{-3}$), and seabird reproductive success (fledged chicks per egg).
+
+Ruggerone Pink Salmon: Total annual returning pink salmon abundance (catch + escapement, millions of fish).
+
+\newpage
+
+## Table S2: Development of fish predator indices.
+### Still need to make the final decision to exclude pollock as predator. It is still showing in indicator lists
+
+Overview
+The goal of the fish predator indices was to identify predators that 
+1. were large enough to eat salmon in that life stage, using a simple 3:1 size ratio criterion
+2. foraged on other comparable prey based on prey size and location
+3. showed signs of prey switching that could be consistent with intermittent predation on salmon
+
+This first table shows how the spawning stock biomass estimate from stock assessments for major predatory fish in Alaska was used to estimate the biomass of fish that are large enough to eat yearling salmon smolts. I used the combination of length and age at 50% maturity to determine whether the SSB matched the desired size class, or whether to lead or lag that index in order to meet my size requirements based on the reference cited.
+
+```{r}
+#| label: tbl-predator-ssb-info
+#| tbl-cap: "Summary of stock assessment indices, maturity thresholds ($L_{50}$ and $A_{50}$), and size-selection rationale for subarctic groundfish predator covariates."
+#| tbl-pos: "H"
+#| results: asis
+
+library(tidyverse)
+library(knitr)
+
+pred_df <- tribble(
+  ~PredatorNode,         ~Index,                                       ~AssessmentSource,            ~L50,                                              ~A50,                                     ~Notes,
+  "Sablefish",           "2-Year Lag ($t-2$) on Total Biomass (Age-2+)", "Goethel et al., Table 3.15",  "Females: $\\sim$60--65 cm \\newline Males: $\\sim$55--57 cm",    "Females: $\\sim$5.5--6 yrs \\newline Males: $\\sim$4--5 yrs", "Approximates Age-4+ ($\\ge$500 mm benthopelagic field).",
+  "Walleye Pollock",     "Spawning Stock Biomass (SSB)",               "Monnahan et al., Table 1.23", "Females: $\\sim$42--45 cm",                       "Females: $\\sim$4--5 yrs",              "A little small---maybe lag 1 year? Roughly 1:1 sex ratio and similar male/female growth curves.",
+  "Pacific Halibut",     "Total biomass age 8+",                       "Stewart \\& Hicks, Table 1",  "Females: $\\sim$115--125 cm \\newline Males: $\\sim$70--80 cm",  "Females: $\\sim$11--12 yrs \\newline Males: $\\sim$8 yrs",   "They don't need to be that large ($L_{50}$) to eat a yearling.",
+  "Pacific Cod",         "Spawning Stock Biomass (SSB)",               "Hulson et al., Table 2.7",    "Females: $\\sim$50--58 cm",                       "Females: $\\sim$4.4--4.9 yrs",          "This is our target size.",
+  "Arrowtooth Flounder", "Female Spawning Biomass (FSB)",              "Shotwell et al., Table 7.16", "Females: $\\sim$47--50 cm",                       "Females: $\\sim$6--7 yrs",              "This is our target size; males stay small; FSB isolates large predatory females."
+)
+
+tbl_latex <- pred_df %>%
+  kable(
+    format = "latex",
+    booktabs = TRUE,
+    escape = FALSE,
+    linesep = r"(\addlinespace[4pt])",
+    col.names = c(
+      r"(\textbf{Predator Node})",
+      r"(\textbf{Index})",
+      r"(\textbf{Assessment Source})",
+      r"(\textbf{Length at 50\%} \newline \textbf{Maturity ($L_{50}$)})",
+      r"(\textbf{Age at 50\%} \newline \textbf{Maturity ($A_{50}$)})",
+      r"(\textbf{Notes})"
+    ),
+    align = c("l", "l", "l", "l", "l", "l")
+  )
+
+# Assign fixed m{} widths (~6.5 in total) so \newline breaks and text wrapping work cleanly
+tbl_latex <- sub(
+  r"({llllll})",
+  r"({>{\raggedright\arraybackslash}m{0.85in} >{\raggedright\arraybackslash}m{1.10in} >{\raggedright\arraybackslash}m{0.95in} >{\raggedright\arraybackslash}m{1.05in} >{\raggedright\arraybackslash}m{0.95in} >{\raggedright\arraybackslash}m{1.35in}})",
+  tbl_latex,
+  fixed = TRUE
+)
+
+cat(
+  r"(\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+)",
+  tbl_latex,
+  r"(
+\endgroup
+)",
+  sep = ""
+)
+```
+
+\newpage
+## Table S3: DFA results - format TBD.
+Overview
+We can show each guild DFA trend and the loadings table 
+We can show all data with its respective smoother, as it is now (allDFAs.pdf)
+
+## Table S4: Evidence for hypothesized interactions between fish predators and salmon.
+Overview
+This table shows references for salmon size and depth in different spatial areas. 
+From these sizes and locations, I identified potential alternate prey that were similar in size and location, and predators that ate these comparable prey.  
+
+<!--(Note: To reference this table in your text, use Table \ref{tbl-other-spp-life-history} instead of @tbl-other-spp-life-history since the label is now handled directly by LaTeX's longtable.) -->
+
+
+```{r}
+#| label: tbl-other-spp-life-history
+#| results: asis
+
+library(tidyverse)
+library(knitr)
+
+options(knitr.kable.NA = "")
+
+# 1. Helper to resolve [@key1; @key2] from your Zotero .bib file into "Author et al. Year"
+format_bib_citations <- function(cit_vec, bib_filename = "zotero10132026.bib") {
+  candidates <- c(bib_filename, file.path("..", bib_filename))
+  bib_path <- candidates[file.exists(candidates)][1]
+  
+  if (is.na(bib_path)) {
+    warning("BibTeX file not found: ", bib_filename, " — escaping raw keys.")
+    return(map_chr(cit_vec, function(x) {
+      if (is.na(x) || !grepl("@", x)) return(x)
+      keys <- str_extract_all(x, "(?<=@)[a-zA-Z0-9_:-]+")[[1]]
+      paste(gsub("_", "\\\\_", keys), collapse = "; ")
+    }))
+  }
+  
+  bib_text <- paste(readLines(bib_path, warn = FALSE), collapse = "\n")
+  entries  <- str_split(bib_text, "(?m)^@")[[1]][-1]
+  
+  bib_lookup <- map_chr(entries, function(entry) {
+    key    <- str_match(entry, "^[a-zA-Z]+\\{([^,]+),")[, 2]
+    year   <- str_match(entry, "(?i)\\byear\\s*=\\s*[{\"']?(\\d{4})")[, 2]
+    # Capture full author field up to the closing "}," or "}\n" so nested braces don't truncate it
+    author <- str_match(entry, "(?is)\\bauthor\\s*=\\s*\\{(.*?)\\}\\s*,?\\s*\\n")[, 2]
+    if (is.na(key) || is.na(author)) return(NA_character_)
+    
+    # Strip inner braces and newlines
+    author <- gsub("[\\{\\}\n\r]+", " ", author) %>% str_squish()
+    authors <- str_split(author, "\\s+and\\s+")[[1]]
+    
+    get_surname <- function(a) {
+      a <- trimws(a)
+      if (grepl(",", a)) {
+        trimws(str_split(a, ",")[[1]][1])
+      } else {
+        tail(str_split(a, "\\s+")[[1]], 1)
+      }
+    }
+    
+    first_last <- get_surname(authors[1])
+    auth_str <- if (length(authors) == 1) {
+      first_last
+    } else if (length(authors) == 2) {
+      paste0(first_last, " \\& ", get_surname(authors[2]))
+    } else {
+      paste0(first_last, " et al.")
+    }
+    
+    yr_str <- ifelse(is.na(year), "", paste0(" ", year))
+    setNames(paste0(auth_str, yr_str), trimws(key))
+  })
+  bib_lookup <- bib_lookup[!is.na(bib_lookup)]
+  
+  map_chr(cit_vec, function(x) {
+    if (is.na(x) || !grepl("@", x)) return(x)
+    keys <- str_extract_all(x, "(?<=@)[a-zA-Z0-9_:-]+")[[1]]
+    resolved <- ifelse(
+      keys %in% names(bib_lookup),
+      bib_lookup[keys],
+      gsub("_", "\\\\_", keys)
+    )
+    paste(resolved, collapse = "; ")
+  })
+}
+
+# 2. Define table data
+df_raw <- tribble(
+  ~Species,                ~Region,  ~SalmonStage, ~Age,     ~Size,        ~Depth,                      ~DistShore,                                              ~Trophic,     ~Notes,                                                                                                                                                                     ~Citation,
+  "Salmon",                "NCC",    "Smolt",      "Age1",   "100--250",   "0--10 m",                   "0--60 nm",                                              "Salmon",     "Spring--summer",                                                                                                                                                           "[@teel_genetic_2015; @weitkamp_stock-specific_2015; @daly_spatial_2012; @daly_ontogenetic_2009]",
+  "Salmon",                "WCVI",   "Smolt",      "Age1",   "150--300",   "0--122 m",                  "0--60 nm",                                              "Salmon",     "Spring--summer",                                                                                                                                                           "[@tucker_life_2011; @fisher_2007]",
+  "Salmon",                "BC/AK",  "Smolt",      "Age1",   "200--400",   "0--122 m",                  "Longitude 125--128",                                    "Salmon",     "Summer--fall--winter",                                                                                                                                                     "[@tucker_life_2011; @fisher_2007]",
+  "Salmon",                "AK",     "Immature",   "Age2-3", "350--550",   "NA",                        "Longitude 127--135",                                    "Salmon",     "Summer--fall--winter",                                                                                                                                                     "NA",
+  "Salmon",                "AK/NCC", "Adult",      "Age3-5", "350--550",   "0--200 m",                  "NA",                                                    "Salmon",     "Summer--fall--winter",                                                                                                                                                     "Gietzmann-Sanders (2026; GOA sat tags mostly AK fall Chinook)",
+
+  "Walleye pollock",       "AK",     "Smolt",      "Age1",   "50--250",    "Surface",                   "NA",                                                    "Altprey",    "Vertically dispersed in midwater, semi-demersal",                                                                                                                          "Monnahan et al. 2024 SA; Adams et al. 2007; Shima et al. 2002",
+  "Walleye pollock",       "AK",     "Smolt",      "Age2",   "250--350",   "Shallow",                   "Coastal/nearshore",                                     "Altprey",    "Inshore, central/eastern GOA",                                                                                                                                             "Monnahan et al. 2024 SA; Adams et al. 2007; Shima et al. 2002",
+  "Walleye pollock",       "AK",     "Smolt",      "Age3+",  "400--800",   "100--300 m",                "Shelf",                                                 "Predator",   "Demersal, benthic shelf",                                                                                                                                                  "Monnahan et al. 2024",
+
+  "Sablefish",             "NCC",    "Smolt",      "Age1",   "50--200",    "Surface",                   "0--60 nm",                                              "Competitor", "Coincident with juvenile salmon cruises May/Jun",                                                                                                                          "[@daly_implications_2024]",
+  "Sablefish",             "AK",     "Smolt",      "Age1",   "50--250",    "Surface",                   "$<$180 miles",                                          "Altprey",    "Inshore, central/eastern GOA",                                                                                                                                             "Goethel et al. 2021",
+  "Sablefish",             "AK",     "Smolt",      "Age2",   "250--400",   "Shallow coastal/nearshore", "NA",                                                    "Altprey",    "In nearshore SE Alaska, juvenile sablefish (20--45 cm) diets included fish (Pacific herring, smelts) and invertebrates (krill, amphipods, polychaetes; Coutr\\'e et al. 2015)", "Goethel et al. 2021",
+  "Sablefish",             "AK",     "Smolt",      "Age3+",  "500--800",   "0--600 m",                  "NA",                                                    "Predator",   "Slope, deep fjords, GOA; make regular midwater excursions to feed, especially in warm years",                                                                               "Goetz et al. 2018",
+
+  "Arrowtooth Flounder",   "AK",     "Smolt",      "Age0-1", "15--30 cm",  "30--250 m",                 "Shelf, deep canyons",                                   "Predator",   "Generalist benthic predator, low bottom temp; eat shrimp, capelin, krill, herring, small amount pollock + misc. fish",                                                     "[@Shotwell_2021]",
+  "Arrowtooth Flounder",   "AK",     "Immature",   "Age1+",  "40--700 cm", "100--500 m",                "Shelf/slope",                                           "Altprey",    "Demersal; eat mostly pollock, then forage fish; shallower depth in warm years",                                                                                            "[@Shotwell_2021]",
+
+  "Pacific cod",           "AK",     "Smolt",      "Age1",   "15--20 cm",  "0--677 m",                  "NA",                                                    "Predator",   "NA",                                                                                                                                                                       "Hulson et al. 2026",
+  "Pacific cod",           "AK",     "Smolt",      "Adult",  "35--70 cm",  "0--677 m",                  "NA",                                                    "Predator",   "NA",                                                                                                                                                                       "Hulson et al. 2026",
+
+  "Pacific halibut",       "AK",     "Smolt",      "Adult",  "100--200 cm","0--400 m",                 "Shelf, deep canyons",                                   "Predator",   "Salmon is minor prey",                                                                                                                                                     "Best \\& St. Pierre 1986, Table 2",
+
+  "Pacific spiny dogfish", "AK",     "Smolt",      "Adult",  "$<$1600",    "0--677 m",                  "Shelf and upper slope, benthic and pelagic",            "Predator",   "Southerly; bycatch data bias: P. cod/pollock fisheries",                                                                                                                   "Tribuzio et al. 2022",
+  "Salmon shark",          "AK",     "Smolt",      "Adult",  "$<$2100",    "$<$50 m",                   "Coastal littoral zone, inshore and offshore epipelagic", "Predator",   "Bycatch data bias: mostly caught in pollock fishery; prey: salmon, fish, forage fish",                                                                                     "Tribuzio et al. 2022",
+  
+  "Pacific sleeper shark", "AK",     "Smolt",      "Adult",  "$<$7000",    "0--2000 m",                 "Shelf, deep canyons",                                   "Predator",   "Bycatch data bias: mostly caught in P. cod and pollock fisheries; prey: squid, fish (salmon, pollock), harbor seal, SSL",                                                  "Tribuzio et al. 2022"
+)
+
+# 3. Extract raw @keys BEFORE formatting so Pandoc adds them to the bibliography
+auto_nocite_keys <- df_raw$Citation %>%
+  str_extract_all("@[a-zA-Z0-9_:-]+") %>%
+  unlist() %>%
+  unique()
+
+# 4. Format table cells
+df <- df_raw %>%
+  mutate(
+    across(everything(), ~ na_if(.x, "NA")),
+    Citation = format_bib_citations(Citation, bib_filename = "zotero10132026.bib")
+  )
+
+species_breaks <- ifelse(df$Species != lead(df$Species, default = last(df$Species)), r"(\addlinespace[4pt])", "")
+
+tbl_latex <- df %>%
+  kable(
+    format = "latex",
+    booktabs = TRUE,
+    longtable = TRUE,
+    escape = FALSE,
+    caption = "Ontogenetic size, depth, habitat distribution, and trophic role of Chinook salmon and key subarctic/California Current competitors, alternative prey, and predators.",
+    linesep = species_breaks,
+    col.names = c(
+      r"(\textbf{Species})",
+      r"(\textbf{Region})",
+      r"(\textbf{Salmon} \newline \textbf{Stage})",
+      r"(\textbf{Age})",
+      r"(\textbf{Size})",
+      r"(\textbf{Depth})",
+      r"(\textbf{Dist. / Habitat})",
+      r"(\textbf{Trophic} \newline \textbf{Role})",
+      r"(\textbf{Notes})",
+      r"(\textbf{Referenced} \newline \textbf{Sources})"
+    ),
+    align = rep("l", 10)
+  )
+
+# Replace knitr's auto-generated label with your clean label
+tbl_latex <- sub(
+  r"(\label{tab:tbl-other-spp-life-history})",
+  r"(\label{tbl-other-spp-life-history})",
+  tbl_latex,
+  fixed = TRUE
+)
+
+tbl_latex <- sub(
+  r"({llllllllll})",
+  r"({>{\raggedright\arraybackslash}m{0.62in} >{\raggedright\arraybackslash}m{0.36in} >{\raggedright\arraybackslash}m{0.46in} >{\raggedright\arraybackslash}m{0.38in} >{\raggedright\arraybackslash}m{0.46in} >{\raggedright\arraybackslash}m{0.50in} >{\raggedright\arraybackslash}m{0.64in} >{\raggedright\arraybackslash}m{0.50in} >{\raggedright\arraybackslash}m{1.35in} >{\raggedright\arraybackslash}m{0.78in}})",
+  tbl_latex,
+  fixed = TRUE
+)
+
+cat(
+  r"(\begingroup
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{1.12}
+)",
+  tbl_latex,
+  r"(
+\endgroup
+)",
+  sep = ""
+)
+
+# 5. Silently register extracted @keys with Quarto/Pandoc bibliography
+if (length(auto_nocite_keys) > 0) {
+  cat(
+    "\n\n\\setbox0=\\vbox{\n\n",
+    paste(auto_nocite_keys, collapse = "; "),
+    "\n\n}\n\n",
+    sep = ""
+  )
+}
+```
+\newpage
+
+## Table S5: Resolution of topology - early vs late growth effects 
+
+```{r}
+#| label: tbl-obj1-dag1AvB
+#| tbl-cap: 'Goodness-of-fit and information-theoretic comparison of top 10 models in DAG 1A vs. DAG 1B across the 24-year (1998--2021) and 19-year (2003--2021) series.'
+#| tbl-pos: "H"
+#| results: asis
+
+library(tidyverse)
+library(knitr)
+
+options(knitr.kable.NA = "")
+
+tbl_latex <- read_csv("Outputs/data/obj1_tableS2_dag1AvB_display.csv", show_col_types = FALSE) %>%
   kable(
     format = "latex",
     booktabs = TRUE,
     escape = FALSE,
     linesep = "",
     col.names = c(
-      "\\textbf{Rank}",
-      "\\textbf{AIC}", "\\textbf{CFI}", "\\textbf{SRMR}", "\\textbf{AGFI}", "\\textbf{$p(\\chi^2)$}",
-      "\\textbf{AIC}", "\\textbf{CFI}", "\\textbf{SRMR}", "\\textbf{AGFI}", "\\textbf{$p(\\chi^2)$}",
-      "\\textbf{$\\Delta$AIC}"
+      r"(\textbf{Rank})",
+      r"(\textbf{AIC})", r"(\textbf{CFI})", r"(\textbf{SRMR})", r"(\textbf{AGFI})", r"(\textbf{$p(\chi^2)$})",
+      r"(\textbf{AIC})", r"(\textbf{CFI})", r"(\textbf{SRMR})", r"(\textbf{AGFI})", r"(\textbf{$p(\chi^2)$})",
+      r"(\textbf{$\Delta$AIC})"
     ),
     align = c("c", rep("r", 11))
   )
 
-# Insert spanned group headers (DAG 1A and DAG 1B) right after \toprule
-spanner_header <- paste0(
-  "\\\\toprule\n",
-  " & \\\\multicolumn{5}{c}{\\\\textbf{DAG 1A (Sequential Mediation)}} & ",
-  "\\\\multicolumn{5}{c}{\\\\textbf{DAG 1B (Direct Growth)}} & \\\\textbf{(1A $-$ 1B)} \\\\\\\\\n",
-  "\\\\cmidrule(lr){2-6} \\\\cmidrule(lr){7-11}\n"
-)
-tbl_latex <- sub("\\\\toprule", spanner_header, tbl_latex)
+# Insert spanned group headers (DAG 1A and DAG 1B)
+spanner <- r"(\toprule
+ & \multicolumn{5}{c}{\textbf{DAG 1A (Sequential Mediation)}} & \multicolumn{5}{c}{\textbf{DAG 1B (Direct Growth)}} & \textbf{(1A $-$ 1B)} \\
+\cmidrule(lr){2-6} \cmidrule(lr){7-11}
+)"
+tbl_latex <- sub(r"(\toprule)", spanner, tbl_latex, fixed = TRUE)
 
-# Clean up the \multicolumn Panel rows and add subtle horizontal rules around them
+# Clean up the \multicolumn Panel rows and add horizontal rules around them
 tbl_latex <- gsub(
-  "(\\\\multicolumn\\{12\\}\\{l\\}\\{\\\\textbf\\{.*?\\}\\})(\\s*&)*\\s*\\\\\\\\",
+  r"((\\multicolumn\{12\}\{l\}\{\\textbf\{.*?\}\})(\s*&)*\s*\\\\)",
   "\\\\midrule\n\\1 \\\\\\\\\n\\\\midrule",
   tbl_latex
 )
-# Avoid double \midrule right under the header row
-tbl_latex <- sub("\\\\midrule\\s*\\\\midrule", "\\\\midrule", tbl_latex)
+tbl_latex <- sub(r"(\midrule\s*\\midrule)", r"(\midrule)", tbl_latex)
 
-# 6. Print with compact spacing + source note underneath
 cat(
-  "\\begingroup\n",
-  "\\scriptsize\n",
-  "\\setlength{\\tabcolsep}{3.2pt}\n",
-  "\\renewcommand{\\arraystretch}{1.15}\n",
-  tbl_latex, "\n",
-  "\\vspace{4pt}\n",
-  "\\begin{minipage}{\\linewidth}\n",
-  "\\footnotesize\\textit{Note:} Top 10 candidate models filtered using liberal fit criteria: $p(\\chi^2) \\ge 0.05$, $\\text{CFI} \\ge 0.80$, $\\text{SRMR} \\le 0.10$, $\\text{AGFI} \\ge 0.80$. Positive $\\Delta$AIC values favor the direct growth topology of DAG 1B.\n",
-  "\\end{minipage}\n",
-  "\\endgroup\n",
+  r"(\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+)",
+  tbl_latex,
+  r"(
+\vspace{10pt}
+\begin{minipage}{\linewidth}
+\footnotesize\textit{Note:} Top 10 candidate models filtered using liberal fit criteria: $p(\chi^2) \ge 0.05$, $\text{CFI} \ge 0.80$, $\text{SRMR} \le 0.10$, $\text{AGFI} \ge 0.80$. Positive $\Delta$AIC values favor the direct growth topology of DAG 1B.
+\end{minipage}
+\endgroup
+)",
   sep = ""
 )
 ```
 
+
+
 \newpage
 
+## Table S6: Individual indicator signs and significance
 
-## Table S3: Individual indicator signs and significance
 ```{r}
 #| label: tbl-obj1-hypotests-supp
 #| tbl-cap: 'Individual indicator diagnostics across structural paths ($\Delta\text{AIC} \le 5.0$), showing frequency and mean effect size ($\beta$) split by directional agreement.'
-#| tbl-pos: "H"
 #| results: asis
 
 library(tidyverse)
@@ -618,7 +1124,7 @@ cat(
 )",
   tbl_latex,
   r"(
-\vspace{4pt}
+\vspace{10pt}
 \begin{minipage}{\linewidth}
 \footnotesize\textit{Note:} Bold green values indicate indicators with $\ge 50\%$ significant paths ($p < 0.05$) in the hypothesized direction; bold red values indicate $\ge 50\%$ significant paths in the opposite direction.
 \end{minipage}
@@ -626,63 +1132,5 @@ cat(
 )",
   sep = ""
 )
-
 ```
-\newpage
-## Table S4: Effective Predation ($P_{\text{eff}}$) Model Comparisons (19-Year Series)
 
-```{r}
-#| label: tbl-obj3-peff-19yr
-#| tbl-cap: 'Comparison of nominal predator biomass models versus top-ranked modulated $P_{\text{eff}}$ formulations across the expanded 19-year series (2003--2021).'
-#| tbl-pos: "H"
-#| results: asis
-
-library(tidyverse)
-library(knitr)
-
-tbl_latex <- read_csv("Outputs/data/obj3_table_display_19yr.csv", show_col_types = FALSE) %>%
-  kable(
-    format = "latex",
-    booktabs = TRUE,
-    escape = FALSE,
-    linesep = r"(\addlinespace[2pt])",
-    col.names = c(
-      r"(\textbf{Predator})", r"(\textbf{$\beta$ ($p$)})", r"(\textbf{AIC})",
-      r"(\textbf{Mechanism})", r"(\textbf{Alt. Prey Pool})",
-      r"(\textbf{$\beta$ ($p$)})", r"(\textbf{AIC})", r"(\textbf{$\Delta$AIC})"
-    ),
-    align = c("l", "c", "r", "l", "l", "c", "r", "r")
-  )
-
-# Wrap Predator (1.20in) and Alt. Prey Pool (1.35in) so the 8 columns fit within 6.5in
-tbl_latex <- sub(
-  r"({lcrllcrr})",
-  r"({>{\raggedright\arraybackslash}m{1.20in} c r l >{\raggedright\arraybackslash}m{1.35in} c r r})",
-  tbl_latex,
-  fixed = TRUE
-)
-
-# Spanned headers carry "Nominal (Base)" and "Effective Predation (Peff)" once
-spanner <- r"(\toprule
- & \multicolumn{2}{c}{\textbf{Nominal (Base)}} & \multicolumn{5}{c}{\textbf{Effective Predation ($P_{\text{eff}}$)}} \\
-\cmidrule(lr){2-3} \cmidrule(lr){4-8}
-)"
-tbl_latex <- sub(r"(\toprule)", spanner, tbl_latex, fixed = TRUE)
-
-cat(
-  r"(\begingroup
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.15}
-)",
-  tbl_latex,
-  r"(
-\vspace{4pt}
-\begin{minipage}{\linewidth}
-\footnotesize\textit{Note:} $P_{\text{eff}}$ attenuates predation via temperature gating ($P \times \text{SST}$) and/or alternative prey buffering ($P \times [1 - \text{AltPrey}]$). Bold green values indicate statistically significant negative top-down impacts ($\beta < 0$, $p \le 0.05$) or model improvements ($\Delta\text{AIC} < 0$). Bold red values in Nominal $\beta$ ($p$) indicate counter-intuitive positive nominal relationships ($\beta > 0$, $p < 0.20$).
-\end{minipage}
-\endgroup
-)",
-  sep = ""
-)
-```

@@ -1,0 +1,12 @@
+arena_type,model_label,gating_clean,Growth_Disp,CPUE_Disp,Hake_Disp,Ocean_Disp,r2_Disp,aic_Disp,dAIC_Disp
+Single-Arena Baseline (NCC Only),NCC Baseline (Growth + CPUE + Hake),—,0.29 (0.06),0.68 (0.00),-0.87 (0.00),—,0.48,-39.31,0.00 (Ref)
+Dual-Arena (+ Subarctic Alaska),ssl_seak_pup_pred,Prey (2),0.61 (0.00),0.66 (0.00),-0.87 (0.00),-0.55 (0.00),0.80,-52.77,\textbf{-13.46}
+Dual-Arena (+ Subarctic Alaska),harbour_seal_DFO_WCVI,Prey (1),0.60 (0.00),0.81 (0.00),-0.87 (0.00),-0.50 (0.00),0.73,-46.20,\textbf{-6.89}
+Dual-Arena (+ Subarctic Alaska),Steller_s_l_WS,Temp+Prey (1),0.74 (0.00),0.64 (0.00),-0.87 (0.00),-0.57 (0.01),0.71,-43.94,\textbf{-4.63}
+Dual-Arena (+ Subarctic Alaska),sleeperSharkBSAI,Temp+Prey (1),-0.30 (0.28),0.42 (0.02),-0.87 (0.00),-0.67 (0.01),0.58,-42.62,\textbf{-3.31}
+Dual-Arena (+ Subarctic Alaska),sablefishAK_biomass3plus,Temp+Prey (2),0.05 (0.78),0.49 (0.01),-0.87 (0.00),-0.37 (0.06),0.54,-40.52,-1.21
+Dual-Arena (+ Subarctic Alaska),Pink_Salmon_NA,Direct (Un-gated),0.23 (0.11),0.68 (0.00),-0.87 (0.00),-0.25 (0.07),0.56,-40.46,-1.15
+Dual-Arena (+ Subarctic Alaska),Killer_whales_NR_BC,Temp,0.69 (0.02),0.58 (0.00),-0.87 (0.00),-0.48 (0.12),0.61,-39.65,-0.34
+"Dual-Arena Reduced (NCC Growth Dropped, p > 0.05)",sleeperSharkBSAI (- Growth),Temp+Prey (1),—,0.55 (0.00),-0.87 (0.00),-0.40 (0.00),0.55,-41.65,\textbf{-2.34}
+"Dual-Arena Reduced (NCC Growth Dropped, p > 0.05)",sablefishAK_biomass3plus (- Growth),Temp+Prey (2),—,0.47 (0.00),-0.87 (0.00),-0.41 (0.01),0.54,-41.37,\textbf{-2.06}
+"Dual-Arena Reduced (NCC Growth Dropped, p > 0.05)",Pink_Salmon_NA (- Growth),Direct (Un-gated),—,0.63 (0.00),-0.87 (0.00),-0.29 (0.04),0.51,-38.49,+0.82

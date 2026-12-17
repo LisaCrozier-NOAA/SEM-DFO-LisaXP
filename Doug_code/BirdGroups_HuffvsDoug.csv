@@ -1,0 +1,21 @@
+indicator,common_name,group.number,group,groupName,shiftDoug_2step_b_09apr26,SEMnode.for.AIC.analysis,
+Brown_peli_WS_2026,Brown pelican,1,Brown pelican,Brown_peli,08.PredBirdNCC_hump,PredNCC,Brown_peli_1_WS_2026
+Caspian_tern_WS_2026,Caspian tern,2,Caspian tern,Caspian_tern,08.PredBirdNCC_secular,PredNCC,Caspian_tern_2_WS_2026
+DC_corm_WS_2026,Double crested cormorant,3,Cormorants,DC_corm,08.PredBirdNCC_hump,PredNCC,DC_corm_3_WS_2026
+Brandt_s_corm_WS_2026,Brandt's cormorant,4,Cormorants,Cormorants,08.PredBirdNCC_ess_II,PredNCC,Cormorants_4_WS_2026
+Pelagic_corm_WS_2026,Pelagic cormorant,4,Cormorants,Cormorants,08.PredBirdNCC_ess,PredNCC,Cormorants_4_WS_2027
+Marbled_mrlt_WS_2026,Marbled murrelet,5,Fish-eating alcids,Fish-eating alcids,08.PredBirdNCC_ess,PredNCC,Fish_eating_alcids_5_WS_2026
+Pigeon_guil_WS_2026,Pigeon guillemot,5,Fish-eating alcids,Fish-eating alcids,08.PredBirdNCC_ess_2,PredNCC,Fish_eating_alcids_5_WS_2027
+Rhinoceros_aukl_WS_2026,Rhinoceros auklet,5,Fish-eating alcids,Fish-eating alcids,08.PredBirdNCC_secular_2,PredNCC,Fish_eating_alcids_5_WS_2028
+Tufted_puff_WS_2026,Tufted puffin,5,Fish-eating alcids,Fish-eating alcids,08.PredBirdNCC_ess,PredNCC,Fish_eating_alcids_5_WS_2029
+Western_grebe_WS_2026,Western grebe,6,Grebes,Western_grebe,08.PredBirdNCC_secular_3,PredNCC,
+California_gull_WS_2026,California gull,7,Large gulls,Large gulls,08.PredBirdNCC_hump,PredNCC,
+G_W_western_gull_WS_2026,Glaucous-winged/western/X gull,7,Large gulls,Large gulls,08.PredBirdNCC_secular_1,PredNCC,
+Herring_gull_WS_2026,Herring gull,7,Large gulls,Large gulls,08.PredBirdNCC_ess_II,PredNCC,
+Common_loon_WS_2026,Common loon,8,Loons,Loons,08.PredBirdNCC_ess_0,PredNCC,
+Pacific_loon_WS_2026,Pacific loon,8,Loons,Loons,08.PredBirdNCC_ess_II,PredNCC,
+Red_throated_loon_WS_2026,Red-throated loon,8,Loons,Loons,08.PredBirdNCC_ess,PredNCC,
+Common_murre_WS_2026,Common murre,9,Ocean salmon-overlap predators,Common_murre,08.PredBirdNCC_hump_0,PredNCC,
+Sooty_shrw_WS_2026,Sooty shearwater,10,Ocean salmon-overlap predators,Sooty_shrw,08.PredBirdNCC_ess_3,PredNCC,
+Pink_footed_shrw_WS_2026,Pink-footed shearwater,11,Shearwaters,Shearwaters,08.PredBirdNCC_hump,PredNCC,
+Short_tailed_shrw_WS_2026,Short-tailed shearwater,11,Shearwaters,Shearwaters,08.PredBirdNCC_ess_II_0,PredNCC,

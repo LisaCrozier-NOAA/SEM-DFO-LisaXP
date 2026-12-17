@@ -1,20 +1,20 @@
 years_set,predator,base_beta,base_p,base_aic,mod_variant,mod_prey,mod_beta,mod_p,mod_aic,delta_aic,sign_restored
-19yr,X10_DFA_AllSeaLionsEMB_adultyr,-0.053,0.761,-41.23,AltPrey Buffered (1),eulachon_during_chinook,-0.057,0.69,-41.3,-0.07,Consistent
-19yr,X10_DFA_Steller_s_l_WS_adultyr,0.077,0.834,-41.18,Temp Overlap Only,None,-0.155,0.522,-41.54,-0.36,Restored (-)
-19yr,X10_Harbour_s_WS_adultyr,-0.085,0.729,-41.26,Joint Temp + AltPrey (1),eulachon_during_chinook,-0.2,0.219,-42.58,-1.33,Consistent
-19yr,X10_harbour_seal_DFO_Coastwide_smoltyr,0.422,0.223,-42.56,AltPrey Buffered (2),anchovy_GAM + herring_NCC,0.426,0.002,-48.66,-6.1,Consistent
-19yr,X10_harbour_seal_DFO_WCVI_smoltyr,-0.351,0.325,-42.08,AltPrey Buffered (1),DFA_abundSardine,-0.44,0.103,-43.61,-1.53,Consistent
-19yr,X10_Killer_whales_NR_BC_adultyr,-0.332,0.304,-42.16,Temp Overlap Only,None,-0.411,0.093,-43.75,-1.59,Consistent
-19yr,X10_Northern_f_s_WS_adultyr,-0.043,0.765,-41.23,Joint Temp + AltPrey (1),eulachon_during_chinook,-0.101,0.353,-41.98,-0.75,Consistent
-19yr,X10_ssl_est_wholerange_adultyr,-0.202,0.639,-41.35,Temp Overlap Only,None,-0.412,0.141,-43.18,-1.82,Consistent
-19yr,X11_ssl_seak_pup_pred_smoltyr,0.455,0.11,-43.52,AltPrey Buffered (2),capelin_WGoA + egoa_krill,-0.366,0.017,-46.04,-2.52,Restored (-)
-19yr,X15_DFA_halibutBiomassAge8plus_predAK_adultyr,0.364,0.055,-44.48,AltPrey Buffered (1),capelin_WGoA,-0.283,0.056,-44.44,0.03,Restored (-)
-19yr,X15_DFA_sleeperSharkBSAI_predAK_adultyr,-0.247,0.262,-42.35,AltPrey Buffered (2),sitkaHerring_EGoA + capelin_WGoA,-0.285,0.12,-43.39,-1.04,Consistent
-19yr,X15_DFA_sleeperSharkBSAI_predAK_smoltyr,-0.676,0.019,-45.89,Nominal Biomass (Base),None,-0.676,0.019,-45.89,0,Consistent
-19yr,X15_pollockGOA_SSB_smoltyr,0.634,0.083,-43.9,AltPrey Buffered (2),capelin_WGoA + egoa_krill,-0.463,0.006,-47.34,-3.44,Restored (-)
-19yr,X15_sablefishAK_biomass3plus_smoltyr,-0.105,0.46,-41.67,Joint Temp + AltPrey (2),sitkaHerring_EGoA + capelin_WGoA,-0.401,0.018,-45.95,-4.28,Consistent
-19yr,X15_salmonSharkBSAI_predAK_adultyr,-0.385,0.013,-46.43,Nominal Biomass (Base),None,-0.385,0.013,-46.43,0,Consistent
-19yr,X15_salmonSharkBSAI_predAK_smoltyr,-0.102,0.43,-41.75,Joint Temp + AltPrey (2),sitkaHerring_EGoA + capelin_WGoA,-0.168,0.242,-42.45,-0.71,Consistent
-19yr,X15_salmonSharkGoA_predAK_adultyr,0.076,0.602,-41.41,AltPrey Buffered (1),capelin_WGoA,-0.004,0.979,-41.14,0.27,Restored (-)
-19yr,X15_salmonSharkGoA_predAK_smoltyr,-0.066,0.6,-41.41,Joint Temp + AltPrey (1),capelin_WGoA,-0.112,0.36,-41.95,-0.55,Consistent
-19yr,X15_spinyDogfishBSAI_predAK_smoltyr,0.385,0.019,-45.87,Joint Temp + AltPrey (2),capelin_WGoA + egoa_krill,-0.485,0.002,-48.61,-2.74,Restored (-)
+19yr,X10_DFA_AllSeaLionsEMB_adultyr,0.399,0.007,-20.53,Joint Temp + AltPrey (1),eulachon_during_chinook,0.374,0.003,-21.6,-1.07,Consistent
+19yr,X10_DFA_Steller_s_l_WS_adultyr,1.057,0.002,-22.3,Nominal Biomass (Base),None,1.057,0.002,-22.3,0,Consistent
+19yr,X10_Harbour_s_WS_adultyr,-0.028,0.931,-14.56,Temp Overlap Only,None,-0.049,0.814,-14.61,-0.05,Consistent
+19yr,X10_harbour_seal_DFO_Coastwide_smoltyr,0.681,0.106,-16.99,Joint Temp + AltPrey (1),marketsquid_GAM,-0.403,0.208,-16.06,0.92,Restored (-)
+19yr,X10_harbour_seal_DFO_WCVI_smoltyr,-0.543,0.246,-15.85,AltPrey Buffered (2),DFA_abundSardine + eulachon_during_chinook,-0.631,0.085,-17.28,-1.43,Consistent
+19yr,X10_Killer_whales_NR_BC_adultyr,-0.53,0.191,-16.18,Nominal Biomass (Base),None,-0.53,0.191,-16.18,0,Consistent
+19yr,X10_Northern_f_s_WS_adultyr,0.235,0.124,-16.76,AltPrey Buffered (1),eulachon_during_chinook,0.27,0.047,-18.11,-1.35,Consistent
+19yr,X10_ssl_est_wholerange_adultyr,-0.294,0.617,-14.8,Nominal Biomass (Base),None,-0.294,0.617,-14.8,0,Consistent
+19yr,X11_ssl_seak_pup_pred_smoltyr,0.901,0,-26.96,AltPrey Buffered (2),pollockGOA_age1and2 + egoa_krill,-0.3,0.046,-18.14,8.81,Restored (-)
+19yr,X15_DFA_halibutBiomassAge8plus_predAK_adultyr,0.555,0.001,-22.71,Nominal Biomass (Base),None,0.555,0.001,-22.71,0,Consistent
+19yr,X15_DFA_sleeperSharkBSAI_predAK_adultyr,-0.65,0.001,-22.76,Nominal Biomass (Base),None,-0.65,0.001,-22.76,0,Consistent
+19yr,X15_DFA_sleeperSharkBSAI_predAK_smoltyr,-0.998,0,-27.26,AltPrey Buffered (1),pollockGOA_age1and2,-0.989,0,-28.24,-0.97,Consistent
+19yr,X15_pollockGOA_SSB_smoltyr,0.919,0.026,-18.89,AltPrey Buffered (2),capelin_WGoA + egoa_krill,-0.647,0.004,-21.35,-2.46,Restored (-)
+19yr,X15_sablefishAK_biomass3plus_smoltyr,-0.357,0.002,-21.92,Joint Temp + AltPrey (2),sitkaHerring_EGoA + capelin_WGoA,-0.538,0,-30.73,-8.82,Consistent
+19yr,X15_salmonSharkBSAI_predAK_adultyr,-0.514,0,-28.48,Nominal Biomass (Base),None,-0.514,0,-28.48,0,Consistent
+19yr,X15_salmonSharkBSAI_predAK_smoltyr,-0.319,0.015,-19.63,Joint Temp + AltPrey (1),pinkSalmonNorthAmerica,-0.341,0.001,-22.47,-2.84,Consistent
+19yr,X15_salmonSharkGoA_predAK_adultyr,0.298,0.031,-18.66,AltPrey Buffered (1),sitkaHerring_EGoA,0.324,0.017,-19.49,-0.83,Consistent
+19yr,X15_salmonSharkGoA_predAK_smoltyr,0.188,0.196,-16.15,Nominal Biomass (Base),None,0.188,0.196,-16.15,0,Consistent
+19yr,X15_spinyDogfishBSAI_predAK_smoltyr,0.495,0,-27.88,Joint Temp + AltPrey (2),pollockGOA_age1and2 + egoa_krill,-0.289,0.075,-17.46,10.41,Restored (-)

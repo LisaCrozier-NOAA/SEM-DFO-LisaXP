@@ -20,12 +20,13 @@ if (file.exists(crosswalk_path)) {
   lookup_dict <- c(setNames(cw$LisaName, cw$dfa_cols), setNames(cw$LisaName, cw$DFAname))
 }
 
+# Remove the 24-char truncation so full names fill line 1 cleanly
 shorten_pred_label <- function(x) {
   x <- gsub("^(X08_|X09_|X10_|X11_|X15_)", "", x)
   x <- gsub("DFA_", "", x)
   x <- gsub("_predAK", "", x)
   x <- gsub("Biomass", "", x)
-  ifelse(nchar(x) > 24, paste0(substr(x, 1, 22), ".."), x)
+  return(x)
 }
 
 # 3. Format & export clean display CSVs
@@ -37,29 +38,35 @@ export_peff_display_csv <- function(sweep_df, out_csv_path) {
         predator %in% names(lookup_dict) ~ shorten_pred_label(lookup_dict[predator]),
         TRUE ~ shorten_pred_label(predator)
       ),
-      # Replace underscores with spaces so LaTeX never needs escaping
       Predator_Clean = gsub("_", " ", Predator_Clean),
-      mod_prey_clean = gsub("_", " ", mod_prey),
+      # Put smoltyr / adultyr onto line 2 without truncating line 1
+      Predator_Clean = gsub("\\s+(smoltyr|adultyr)$", " \\\\newline \\1", Predator_Clean),
       
-      # Compact mechanism labels
-      mod_variant = gsub("Joint Temp \\+ AltPrey", "Joint Temp+Prey", mod_variant),
-      mod_variant = gsub("AltPrey Buffered", "AltPrey Only", mod_variant),
-      mod_variant = gsub("Temp Overlap Only", "Temp Only", mod_variant),
-      mod_variant = gsub("Nominal Biomass \\(Base\\)", "Base (Nominal)", mod_variant),
+      # Clean Mechanism labels: remove "Only" and "Joint"; put AltPrey on line 2
+      mod_variant_clean = case_when(
+        grepl("Joint Temp", mod_variant)   ~ sub("Joint Temp\\s*\\+\\s*", "Temp \\\\newline ", mod_variant),
+        grepl("AltPrey Buffered", mod_variant) ~ sub("AltPrey Buffered", "AltPrey", mod_variant),
+        grepl("Temp Overlap Only", mod_variant) ~ "Temp",
+        grepl("Nominal Biomass", mod_variant)   ~ "Base (Nominal)",
+        TRUE                                    ~ mod_variant
+      ),
+      
+      # Put Prey 2 onto line 2 whenever "+" is present in Alt. Prey Pool
+      mod_prey_clean = gsub("_", " ", mod_prey),
+      mod_prey_clean = gsub("\\s*\\+\\s*", " + \\\\newline ", mod_prey_clean),
       
       base_str = paste0(sprintf("%.2f", base_beta), " (", sprintf("%.2f", base_p), ")"),
       mod_str  = paste0(sprintf("%.2f", mod_beta), " (", sprintf("%.2f", mod_p), ")"),
       daic_str = sprintf("%.2f", delta_aic),
       
-      # Green = significant negative top-down or delta_aic < 0; Red = positive & p < 0.20
       Base_Display = case_when(
-        (raw_mod_variant == "Nominal Biomass (Base)" | mod_variant == "Base (Nominal)") &
+        (raw_mod_variant == "Nominal Biomass (Base)" | mod_variant_clean == "Base (Nominal)") &
           base_p <= 0.05 & base_beta < 0 ~ paste0("\\textcolor[HTML]{1B5E20}{\\textbf{", base_str, "}}"),
         base_beta > 0 & base_p < 0.20   ~ paste0("\\textcolor[HTML]{B71C1C}{\\textbf{", base_str, "}}"),
         TRUE                            ~ base_str
       ),
       Mod_Display = if_else(
-        (raw_mod_variant != "Nominal Biomass (Base)" & mod_variant != "Base (Nominal)") &
+        (raw_mod_variant != "Nominal Biomass (Base)" & mod_variant_clean != "Base (Nominal)") &
           mod_p <= 0.05 & mod_beta < 0,
         paste0("\\textcolor[HTML]{1B5E20}{\\textbf{", mod_str, "}}"),
         mod_str
@@ -75,10 +82,9 @@ export_peff_display_csv <- function(sweep_df, out_csv_path) {
     arrange(mod_aic) %>%
     select(
       Predator_Clean, Base_Display, Base_AIC_Display,
-      mod_variant, mod_prey_clean, Mod_Display, Mod_AIC_Display, Delta_Display
+      mod_variant_clean, mod_prey_clean, Mod_Display, Mod_AIC_Display, Delta_Display
     ) %>%
     write_csv(out_csv_path)
 }
-
 export_peff_display_csv(res_24, file.path(data_out_dir, "obj3_table_display_24yr.csv"))
 export_peff_display_csv(res_19, file.path(data_out_dir, "obj3_table_display_19yr.csv"))
